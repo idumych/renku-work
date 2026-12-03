@@ -64,6 +64,9 @@ section.project {
 .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
 @media (min-width: 760px) { .grid.with-art { grid-template-columns: 1fr 280px; } }
 .art img { width: 100%; border-radius: 10px; display: block; }
+.wide { margin: 16px 0 0; }
+.wide img { max-width: 100%; height: auto; border-radius: 10px; display: block; }
+.wide figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 .art figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 6px; }
 ul { padding-left: 20px; margin: 6px 0; }
@@ -95,6 +98,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<a href="#radeon">Radeon 3D</a>
 			<a href="#pinephone">PinePhone</a>
 			<a href="#mobile">Renku Mobile</a>
+			<a href="#powerdesk">PowerDesk</a>
 			<a href="#wire">Wire race</a>
 			<a href="#s3">Suspend</a>
 			<a href="#live">Live activity</a>
@@ -287,6 +291,26 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<img src="assets/renku-mobile-home.png" alt="Screenshot of the Renku Mobile home screen at 720 by 1440, with a clock, favourite apps and a dock" loading="lazy">
 			<figcaption>The home screen, in QEMU at 720×1440.</figcaption>
 		</figure>
+	</div>
+</section>
+
+<section class="project" id="powerdesk">
+	<div class="head"><h2>PowerDesk</h2><span class="chip pushed">Released 0.1.0</span></div>
+	<p class="lead">Renku's Deskbar with a modern look. It <em>is</em> the Deskbar, with the same signature, settings and translations, so <code>BDeskbar</code>, tray replicants and the Deskbar preferences keep working.</p>
+	<ul>
+		<li>Floats 8 pixels off the screen edge, either in a corner or centred along the bottom, only as wide as its contents.</li>
+		<li>Along the bottom: the Renku logo, applications as 32-pixel icons with a dot for each window, and the tray with the time over the date.</li>
+		<li>In a corner: roomy rows with 24-pixel icons, window counts, and an accent bar on the open item.</li>
+		<li>Takes its colours from the running theme, light or dark, and follows theme changes at once. It asks the compositor for rounded corners (<code>B_ROUNDED_WINDOW</code>, #758).</li>
+		<li>Packages for x86_64 and arm64, tested on a Renku nightly.</li>
+	</ul>
+	<figure class="wide">
+		<img src="assets/powerdesk-dark.png" alt="PowerDesk along the bottom of the screen in a dark theme: the Renku logo on a square, Tracker and StyledEdit icons, the tray, and the time over the date, with rounded corners" loading="lazy">
+		<figcaption>Along the bottom, dark theme, with rounded corners from the compositor.</figcaption>
+	</figure>
+	<div class="links">
+		<a href="https://github.com/idumych/PowerDesk">Source</a>
+		<a href="https://github.com/idumych/PowerDesk/releases/tag/v0.1.0">Release 0.1.0</a>
 	</div>
 </section>
 
