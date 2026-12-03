@@ -104,7 +104,8 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<a href="#radeon">Radeon 3D</a>
 			<a href="#pinephone">PinePhone</a>
 			<a href="#mobile">Renku Mobile</a>
-			<a href="#powerdesk">PowerDesk</a>
+			<a href="#powerrenku">Power Renku</a>
+			<a href="#powerapps">Power apps</a>
 			<a href="#wire">Wire race</a>
 			<a href="#s3">Suspend</a>
 			<a href="#allprs">All my PRs</a>
@@ -319,6 +320,44 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<a href="https://github.com/idumych/PowerDesk">Source</a>
 		<a href="https://github.com/idumych/PowerDesk/releases/tag/v0.1.0">Release 0.1.0</a>
 	</div>
+</section>
+
+<section class="project" id="powerrenku">
+	<div class="head"><h2>Power Renku</h2><span class="chip pushed">Released 7</span></div>
+	<p class="lead">My unofficial Renku respin: a bootable x86_64 image for trying work together before it is in Renku, much of it still in review. Seven releases since 7 November.</p>
+	<ul>
+		<li>The composited desktop with shadows, see-through dragging and wobbly windows turned on, plus glass behind windows, tear-free page flipping, screen rotation and transparent windows.</li>
+		<li>Its own Renku Light theme and wallpaper, PowerDesk as the Deskbar, and the Power apps below on the Desktop.</li>
+		<li>Updates are safe: every package the image builds or patches itself is held with <code>pkgman hold</code> (#485, now in Renku), so SoftwareUpdater and <code>pkgman full-sync</code> leave them alone.</li>
+		<li>Open pull requests are merged in as they stand on the day of the release, such as the connection filter (#678) that PowerSnitch needs.</li>
+	</ul>
+	<figure class="wide">
+		<img src="assets/power-renku-7.png" alt="Power Renku 7 desktop: a peach wallpaper reading Power Renku 7, app icons along the top, the welcome note open in the middle, and PowerDesk along the bottom" loading="lazy">
+		<figcaption>Power Renku 7 as it starts.</figcaption>
+	</figure>
+	<div class="links">
+		<a href="https://github.com/idumych/power-theme/releases/tag/power-renku-7">Power Renku 7</a>
+		<a href="https://github.com/idumych/power-theme/releases?q=power-renku">All Power Renku releases</a>
+	</div>
+</section>
+
+<section class="project" id="powerapps">
+	<div class="head"><h2>Power apps</h2></div>
+	<p class="lead">Native apps for Renku and Haiku, written with the Haiku API. Several also build for VitruvianOS and Linux. Each is released and tested on the systems it supports.</p>
+	<table>
+		<tr><th>App</th><th>What it is</th><th>Latest</th></tr>
+		<tr><td><a href="https://github.com/idumych/power-theme"><strong>Power Theme</strong></a></td><td>A theme manager for Renku and Haiku: window borders and controls built for your system (Reactionary ME, Smoke, Renku, Gonx, Flat) and freedesktop icon themes.</td><td><a href="https://github.com/idumych/power-theme/releases/latest">1.3.3 (1.3.4 for VitruvianOS)</a> · <a href="https://idumych.github.io/power-theme/">page</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/PowerDesk"><strong>PowerDesk</strong></a></td><td>Renku's Deskbar with a modern look: floating along the bottom or in a corner, in the theme's colours.</td><td><a href="https://github.com/idumych/PowerDesk/releases/latest">0.1.0</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/PowerDepot"><strong>Power Depot</strong></a></td><td>Finds, installs and updates apps on Haiku and Renku: package repositories, HaikuDepotServer and releases from GitHub, GitLab and Codeberg. Replaces PowerUp.</td><td><a href="https://github.com/idumych/PowerDepot/releases/latest">0.2.0</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/powerup"><strong>PowerUp</strong></a></td><td>Installs and updates apps straight from their GitHub, GitLab and Codeberg releases. Superseded by Power Depot.</td><td><a href="https://github.com/idumych/powerup/releases/latest">0.3.0</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/powersnitch"><strong>PowerSnitch</strong></a></td><td>An application firewall for Renku: allow or deny each program's connections. A native port of SnitchBox, using the connection filter from #678.</td><td><a href="https://github.com/idumych/powersnitch/releases/latest">0.1.1</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/Powergram"><strong>Powergram</strong></a></td><td>A native Telegram client for Haiku and Renku, after Paper Plane, built on TDLib.</td><td><a href="https://github.com/idumych/Powergram/releases/latest">0.2.18</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/powertorrent"><strong>PowerTorrent</strong></a></td><td>A native BitTorrent client after qBittorrent, for Haiku, VitruvianOS and Linux.</td><td><a href="https://github.com/idumych/powertorrent/releases/latest">0.2.0</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/PowerVM"><strong>PowerVM</strong></a></td><td>A native QEMU front end for Renku and Haiku, with NVMM hardware acceleration.</td><td><a href="https://github.com/idumych/PowerVM/releases/latest">0.1.0</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/powermix"><strong>PowerMix</strong></a></td><td>A 3D sound mixer in the spirit of BeOS 5's 3dmiX, for Haiku and Linux.</td><td><a href="https://github.com/idumych/powermix/releases/latest">0.3.1</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/powerplay"><strong>PowerPlay</strong></a></td><td>An audio player in the spirit of SoundPlay, with a Deskbar VU meter and Winamp 2.x skins.</td><td><a href="https://github.com/idumych/powerplay/releases/latest">0.2.0</a></td></tr>
+		<tr><td><a href="https://github.com/idumych/PowerPaint"><strong>PowerPaint</strong></a></td><td>A native Haiku port of JS Paint, the web remake of MS Paint.</td><td><a href="https://github.com/idumych/PowerPaint/releases/latest">0.1.0</a></td></tr>
+	</table>
 </section>
 
 <section class="project" id="wire">
