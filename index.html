@@ -88,6 +88,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<p>What I'm building for <a href="https://github.com/RenkuOS/Source">Renku OS</a>, an independent fork of Haiku: kernel memory handling, drivers and power management. Each part says where it stands and what testing it has had. "Merged" is in Renku's main branch; "pushed" is on my fork; "local" isn't public yet.</p>
 		<div class="updated">Last updated: <strong id="updated">3 December 2026</strong>. The live section at the bottom updates itself.</div>
 		<nav>
+			<a href="#compositor">Compositor</a>
 			<a href="#oom">OOM killer</a>
 			<a href="#swap">Swap accounting</a>
 			<a href="#zram">zram</a>
@@ -102,6 +103,42 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </header>
 
 <main class="wrap">
+
+<section class="project" id="compositor">
+	<div class="head"><h2>Composited desktop</h2><span class="chip merged">Merged</span><span class="chip pushed">More in review</span></div>
+	<div class="grid with-art">
+		<div>
+			<p class="lead">app_server, Renku's window server, can now composite the desktop. Each window draws into its own buffer, and a compositor thread assembles the screen, paced to the display. That makes possible effects Haiku never had, while the classic desktop stays the default.</p>
+			<h3>In Renku's main branch (14 PRs)</h3>
+			<ul>
+				<li>Window buffers and the compositor (#330–#333), on its own thread and paced to the screen (#337), with a setting to turn it on (#336).</li>
+				<li>Rounded corners and soft shadows (#334, #338, #339), and a glow instead of a shadow on dark themes (#340).</li>
+				<li>See-through windows while dragging (#341), and windows with transparent backgrounds (#377).</li>
+				<li>Hidden windows give their buffers back (#335). Direct-drawing windows, such as OpenGL ones, draw through the compositor (#435). That was tested with GLTeapot on a real Chromebook.</li>
+			</ul>
+			<h3>In review</h3>
+			<ul>
+				<li>Window previews for docks and switchers: <code>get_window_preview()</code>, with options and kept pictures of hidden windows (#630, #656, #657).</li>
+				<li>Rounded corners for any bordered window (#758).</li>
+				<li>A lava lamp effect: windows pour into the Deskbar when minimized and back out when restored (#762).</li>
+				<li>Drafts: glass behind windows, glass frames and hover effects for decorators (#603, #605, #606, #626), and tab shadows (#531).</li>
+			</ul>
+			<h3>Local, not yet submitted</h3>
+			<ul>
+				<li>A desktop cube for switching workspaces, written from scratch (no Compiz code), with a "cyborg hive" scene inside the cube.</li>
+				<li>Wobbly windows while dragging, and compositing in bands on several threads.</li>
+			</ul>
+			<div class="links">
+				<a href="https://github.com/RenkuOS/Source/issues/378">The compositor proposal</a>
+				<a href="https://github.com/idumych/Source/releases/tag/lava-lamp-demo">Lava lamp demo</a>
+			</div>
+		</div>
+		<figure class="art">
+			<img src="assets/compositor.png" alt="Renku desktop with the compositor on: a Tracker window, a calculator and a text editor with rounded corners and soft shadows" loading="lazy">
+			<figcaption>Rounded corners and shadows on the composited desktop.</figcaption>
+		</figure>
+	</div>
+</section>
 
 <section class="project" id="oom">
 	<div class="head"><h2>OOM killer</h2><span class="chip pushed">Pushed</span><span class="chip testing">Test image out</span></div>
@@ -211,7 +248,13 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 				<li>Wi-Fi: the Realtek RTL8723CS on the SDIO bus.</li>
 			</ul>
 			<div class="links">
-				<a href="https://github.com/RenkuOS/Source/pulls?q=is%3Apr+author%3Aidumych+575..581">The PinePhone PRs</a>
+				<a href="https://github.com/RenkuOS/Source/pull/575">#575</a>
+				<a href="https://github.com/RenkuOS/Source/pull/576">#576</a>
+				<a href="https://github.com/RenkuOS/Source/pull/577">#577</a>
+				<a href="https://github.com/RenkuOS/Source/pull/578">#578</a>
+				<a href="https://github.com/RenkuOS/Source/pull/579">#579</a>
+				<a href="https://github.com/RenkuOS/Source/pull/580">#580</a>
+				<a href="https://github.com/RenkuOS/Source/pull/581">#581</a>
 				<a href="https://github.com/idumych/Source/commits/pinephone/a64-main">Fork branch (pinephone/a64-main)</a>
 			</div>
 		</div>
