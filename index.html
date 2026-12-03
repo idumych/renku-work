@@ -136,14 +136,19 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="swap">
-	<div class="head"><h2>Swap accounting fixes</h2><span class="chip local">Local</span><span class="chip testing">Testing</span></div>
+	<div class="head"><h2>Swap accounting fixes</h2><span class="chip local">Local</span></div>
 	<p class="lead">Three bugs in the swap code inherited from Haiku. The worst made swap look full while it was mostly free.</p>
 	<ul>
 		<li><strong>Reservations never given back.</strong> When a swapped-out page was read back in and used, its slot was freed, but the space reserved for it was not. Under memory pressure swap "filled up" with free slots behind it. Every write to swap then failed, and programs being killed took minutes to die.</li>
 		<li><strong>A backwards size in <code>VMAnonymousCache::Write</code></strong> released swap space where it should have reserved it.</li>
 		<li><strong>Removing a swap file</strong> took back only 1/4096 of the memory it had added.</li>
 	</ul>
-	<p>Found while testing the OOM killer, where one run had 3,627 failed swap writes. A rerun with the fixes is in progress.</p>
+	<p>Found while testing the OOM killer. In the same test (1 GiB RAM, 2 GiB swap, five rounds of memory hogs):</p>
+	<table>
+		<tr><th></th><th>Failed swap writes</th><th>How the hogs were stopped</th></tr>
+		<tr><td>Before</td><td>3,627</td><td>Mostly as a stall fallback; victims sometimes took minutes to die</td></tr>
+		<tr><td>With the fixes</td><td>0</td><td>Memory ran out properly; all 5 killed within about a minute, desktop untouched</td></tr>
+	</table>
 </section>
 
 <section class="project" id="zram">
