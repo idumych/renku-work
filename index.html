@@ -153,6 +153,8 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 
 <section class="project" id="zram">
 	<div class="head"><h2>zram: compressed swap in RAM</h2><span class="chip local">Local</span><span class="chip testing">Testing</span></div>
+	<div class="grid with-art">
+		<div>
 	<p class="lead">A new driver that swaps to compressed memory instead of disk, so a machine with little RAM can keep more running and swap without wearing out flash.</p>
 	<ul>
 		<li>Each swapped page is stored LZ4-compressed. Pages of one repeated value, mostly zeros, cost nothing, and pages that don't compress stay in RAM.</li>
@@ -161,6 +163,12 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li>Turned on with <code>zram true</code> in the virtual memory settings. It's used before the swap file and works when booting from read-only media.</li>
 	</ul>
 	<p>In QEMU, 5,018 test pages were swapped out and read back byte for byte, and all were released when freed. A combined zram and OOM killer test image is being built for real hardware.</p>
+		</div>
+		<figure class="art">
+			<img src="assets/zram-poster.jpg" alt="Comic-style poster titled Renku Z RAM, Chapter: Kernel to RAM Swap: a spiky-haired fighter punches forward while blocks labelled Kernel and RAM swap places around him" loading="lazy">
+			<figcaption>Fan art (the character is Dragon Ball's Goku).</figcaption>
+		</figure>
+	</div>
 </section>
 
 <section class="project" id="radeon">
