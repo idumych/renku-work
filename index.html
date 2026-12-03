@@ -106,6 +106,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<a href="#mobile">Renku Mobile</a>
 			<a href="#powerrenku">Power Renku</a>
 			<a href="#powerapps">Power apps</a>
+			<a href="#hokku">Hokku</a>
 			<a href="#wire">Wire race</a>
 			<a href="#s3">Suspend</a>
 			<a href="#allprs">All my PRs</a>
@@ -358,6 +359,30 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<tr><td><a href="https://github.com/idumych/powerplay"><strong>PowerPlay</strong></a></td><td>An audio player in the spirit of SoundPlay, with a Deskbar VU meter and Winamp 2.x skins.</td><td><a href="https://github.com/idumych/powerplay/releases/latest">0.2.0</a></td></tr>
 		<tr><td><a href="https://github.com/idumych/PowerPaint"><strong>PowerPaint</strong></a></td><td>A native Haiku port of JS Paint, the web remake of MS Paint.</td><td><a href="https://github.com/idumych/PowerPaint/releases/latest">0.1.0</a></td></tr>
 	</table>
+</section>
+
+<section class="project" id="hokku">
+	<div class="head"><h2>Hokku: Renku apps on Linux</h2><span class="chip pushed">Public</span></div>
+	<p class="lead">My fork of Cosmoe, the BeOS/Haiku API as a C++ library on Linux, on X11 and Wayland. It lets one source tree ship as a Renku package and as a Linux AppImage: the Haiku API calls my apps rely on were missing on Linux, so I added them to Hokku.</p>
+	<h3>What I added so Renku apps build on Linux unchanged</h3>
+	<ul>
+		<li><strong>Haiku apps build as they are:</strong> shared areas between processes, fair semaphores, a working node monitor, <code>BGLView</code>, <code>BNetworkRoute</code>, the public <code>BAboutWindow</code>, and <code>-lmedia</code>, <code>-ltranslation</code> and <code>-lnetwork</code>, so unchanged Haiku Makefiles link.</li>
+		<li><strong>Queries and attributes:</strong> <code>BQuery</code> works, live queries included, and so does <code>watch_volume()</code>. Attributes can be any size the file system allows.</li>
+		<li><strong>Drawing like app_server:</strong> pixel-exact lines and polygons, Haiku's transfer modes and bitmap transparency, underline and strikeout, rotated text, and fonts chosen as Haiku chooses them.</li>
+		<li><strong>Audio:</strong> <code>BMediaFile</code> and <code>BSoundPlayer</code> play WAV, MP3, FLAC and Ogg Vorbis.</li>
+		<li><strong>The desktop around the app:</strong> Deskbar replicants in the Linux desktop's own tray, Haiku's notification server with action buttons, and Haiku's or Gonx's look carried over to GTK and Qt apps.</li>
+		<li><strong>Wayland and touch:</strong> window frames drawn by Haiku's own decorators, add-ons included, menus the compositor places, and touch screens.</li>
+	</ul>
+	<h3>How my apps use it</h3>
+	<p>The app templates build each app's AppImages for x86_64 and aarch64 in CI against Hokku, next to its Renku and Haiku packages. Hokku-only calls go under <code>#ifdef APP_COSMOE</code>. Each app that came to Linux this way brought fixes back into Hokku, more than 200 commits in all: Folio, Sheath, Gobe Productive (the BeOS office suite, the largest), VLC Reborn, LinShare, PowerPlay, BeSame and EasyPaint.</p>
+	<figure class="wide">
+		<img src="assets/hokku-gonx.png" alt="Hokku apps on sway in the Gonx look: a Showcase window with controls, an inactive StyledEdit window and a floating palette, on the Gonx desktop" loading="lazy">
+		<figcaption>Hokku apps on sway (Wayland) in the Gonx look.</figcaption>
+	</figure>
+	<div class="links">
+		<a href="https://github.com/idumych/hokku">Source</a>
+		<a href="https://github.com/idumych/hokku/blob/hokku/docs/changes-from-cosmoe.md">All changes from Cosmoe</a>
+	</div>
 </section>
 
 <section class="project" id="wire">
