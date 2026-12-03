@@ -81,6 +81,12 @@ th { color: var(--muted); font-weight: 600; }
 .feedbox ul { list-style: none; padding: 0; }
 .feedbox li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .feedbox .meta { color: var(--muted); font-size: 12px; }
+details { border-top: 1px solid var(--line); padding: 8px 0; }
+details summary { cursor: pointer; padding: 4px 0; }
+.prlist { list-style: none; padding: 0; margin: 6px 0 4px; }
+.prlist li { padding: 4px 0; font-size: 14px; }
+.prlist .chip { font-size: 10px; padding: 1px 7px; margin-left: 4px; }
+.closed { color: var(--muted); background: var(--code); }
 footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top: 1px solid var(--line); margin-top: 24px; }
 </style>
 </head>
@@ -101,6 +107,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<a href="#powerdesk">PowerDesk</a>
 			<a href="#wire">Wire race</a>
 			<a href="#s3">Suspend</a>
+			<a href="#allprs">All my PRs</a>
 			<a href="#live">Live activity</a>
 		</nav>
 	</div>
@@ -328,6 +335,143 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li>device_manager no longer removes a device twice when its hub goes away.</li>
 		<li>Real suspend and wake works for several rounds in a row. A hang after a few rounds is being tracked down with a rescue key that dumps the stuck threads to the log.</li>
 	</ul>
+</section>
+
+<section class="project" id="allprs">
+	<div class="head"><h2>All my Renku pull requests</h2></div>
+<!-- PRS:BEGIN -->
+<p>All 116 of my pull requests to <a href="https://github.com/RenkuOS/Source">RenkuOS/Source</a>: 93 merged, 17 open. Updated 3 December 2026.</p>
+<details><summary><strong>Window server, compositor and desktop</strong> <span class="meta">67 PRs, 53 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/762">#762 app_server: minimize windows into the Deskbar like a lava lamp</a> <span class="chip pushed">Open</span> <span class="meta">2026-11-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/758">#758 app_server: B_ROUNDED_WINDOW, rounded corners for bordered windows</a> <span class="chip pushed">Open</span> <span class="meta">2026-11-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/699">#699 BTextView: text in the UI text color follows color changes</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-01</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/657">#657 app_server: keep the last picture of hidden windows for previews</a> <span class="chip pushed">Open</span> <span class="meta">2026-11-25</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/656">#656 app_server: fit and decorator options for get_window_preview()</a> <span class="chip pushed">Open</span> <span class="meta">2026-11-25</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/630">#630 app_server: BPrivate::get_window_preview() from the compositor</a> <span class="chip pushed">Open</span> <span class="meta">2026-11-24</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/626">#626 app_server: glass frames and hovered buttons for decorator styles</a> <span class="chip local">Draft</span> <span class="meta">2026-11-24</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/625">#625 app_server: rounded corners for decorator styles</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-26</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/606">#606 interface: B_GLASS_WINDOW, for windows that pick their own glass</a> <span class="chip local">Draft</span> <span class="meta">2026-11-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/605">#605 Appearance: glass in the compositor settings</a> <span class="chip local">Draft</span> <span class="meta">2026-11-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/604">#604 app_server: let a window&#x27;s shadow follow its rounded corners</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-01</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/603">#603 app_server: glass behind windows on a composited desktop</a> <span class="chip local">Draft</span> <span class="meta">2026-11-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/547">#547 Terminal: read four-byte UTF-8 characters</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-21</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/545">#545 app_server: take the cursor position from presses and releases</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-24</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/532">#532 app_server: keep what was on screen while a window redraws</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/531">#531 app_server: redraw the shadow around a tab that slides along</a> <span class="chip local">Draft</span> <span class="meta">2026-11-19</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/455">#455 interface: find a current decorator outside the decorator folders</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-18</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/454">#454 app_server: flip between two pages on a composited desktop</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/452">#452 app_server: wobbly windows while dragging</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/451">#451 app_server: a setting and the spring model for wobbly windows</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-19</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/450">#450 app_server: composite in bands on several threads</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/443">#443 BWindowScreen: emulate screens for rotated screens and missing modes</a> <span class="chip local">Draft</span> <span class="meta">2026-11-15</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/442">#442 Screen, screenmode: set the screen&#x27;s rotation</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-27</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/441">#441 Screen: don&#x27;t revert workspaces that had no mode of their own</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-16</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/440">#440 input_server: turn touch and tablet input with the screen</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-27</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/439">#439 app_server: rotate the screen</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-27</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/436">#436 app_server: draw colour emoji fonts</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-16</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/435">#435 app_server: let direct windows draw through the compositor</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/411">#411 app_server: safe mode&#x27;s &quot;Disable user add-ons&quot; skips decorators</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-16</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/409">#409 launch_daemon: let a service that failed to start be launched again</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-16</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/408">#408 app_server: fix two crashes when the decorator changes as windows open</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-18</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/377">#377 app_server: windows with a transparent background</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/361">#361 interface: create_default_control_look(), for looks built once</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-16</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/360">#360 decorators: Example, a small decorator style to learn from</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/359">#359 app_server: draw decorator styles with a built-in engine</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/358">#358 app_server: the canvas decorator styles draw on</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-18</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/357">#357 headers: DecorStyle.h, a stable interface for decorator styles</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-14</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/342">#342 Appearance: a Compositor tab</a> <span class="chip closed">Closed</span> <span class="meta">2026-11-09</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/341">#341 app_server: see-through windows while dragging</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/340">#340 app_server: give windows a glow instead of a shadow on dark themes</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/339">#339 Flat: round the corners on a composited desktop</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/338">#338 app_server: options for window shadows and rounded corners</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/337">#337 app_server: composite on a thread, paced to the screen</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/336">#336 app_server: a setting for the composited desktop</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/335">#335 app_server: free hidden windows&#x27; buffers, click through cut off corners</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/334">#334 app_server: round the Default decorator&#x27;s corners on a composited desktop</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/333">#333 app_server: composite the desktop from window buffers</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/332">#332 app_server: add WindowBuffer and Compositor</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/331">#331 app_server: describe a window&#x27;s outline for a compositor</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-16</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/330">#330 app_server: fill the whole colour array of a gradient</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-16</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/297">#297 app_server: keep window tabs in place when decorators reload</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-09</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/296">#296 tracker: keep desktop labels readable on a plain desktop</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-09</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/295">#295 interface: keep control labels readable on dark colors</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-09</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/293">#293 tracker: follow the system font as it changes</a> <span class="chip closed">Closed</span> <span class="meta">2026-11-04</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/292">#292 tracker: show changes to file type icons as they happen</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-06</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/289">#289 interface: add ui_is_dark()</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-09</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/288">#288 deskbar: use a light logo on dark menus</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-04</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/287">#287 app_server: tell applications when the system fonts change</a> <span class="chip closed">Closed</span> <span class="meta">2026-11-04</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/286">#286 interface: let running applications follow the system fonts</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-11</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/285">#285 app_server: tell applications when the control look changes</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-08</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/284">#284 interface: let running applications switch control looks</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-06</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/281">#281 deskbar: menu button in the selection colour with ZSnake on</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-08</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/280">#280 appearance: switch for ZSnake, saved by app_server</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-08</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/279">#279 interface: ZSnake, BeOS Dano&#x27;s join from a submenu to its item</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-05</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/271">#271 interface: make BAboutWindow public</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/239">#239 notification_server: show a notification&#x27;s actions as buttons</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-01</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/233">#233 BNotification: add actions, buttons that send a message</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-30</span></li>
+</ul></details>
+<details><summary><strong>Graphics drivers</strong> <span class="meta">15 PRs, 15 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/749">#749 radeon_hd: device info query and user fences in a client&#x27;s VMID</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/748">#748 radeon_hd: Stoney tile tables, and a client draws a triangle</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/747">#747 radeon_hd: free buffer objects without waiting for the GPU</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/746">#746 radeon_hd: command submission for render node clients</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/745">#745 radeon_hd: buffer objects and per-client GPU address spaces</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/744">#744 radeon_hd: give the GFX8 engine GPU virtual memory</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/743">#743 radeon_hd: wait for GFX8 fences by interrupt</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/742">#742 radeon_hd: start the GFX8 engine in the kernel</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/741">#741 radeon_hd: import the AMD GFX8 register headers from Linux</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/740">#740 radeon_hd: add a render node for GPU clients</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/739">#739 radeon_hd: add a page allocator for the GPU carve-out</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-01</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/642">#642 intel_extreme: move the display on Broadwell and Kaby Lake</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-25</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/433">#433 intel_extreme: Alder Lake-N support and dual-monitor combine mode</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/421">#421 radeon_hd: provide a retrace semaphore, following the CRTC</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-16</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/420">#420 radeon_hd: drive Stoney Ridge (AMD A4-9120C Chromebook, 1002:98e4)</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-17</span></li>
+</ul></details>
+<details><summary><strong>Kernel</strong> <span class="meta">7 PRs, 4 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/903">#903 kernel/slab: don&#x27;t wait for memory to get a depot magazine on free</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/902">#902 kernel/vm: wake the page daemon before preparing to wait for pages</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/837">#837 kernel/vm: keep the tail mapped when munmap() splits an area</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/678">#678 network/stack: let a userland firewall allow or deny new connections</a> <span class="chip local">Draft</span> <span class="meta">2026-11-25</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/608">#608 kernel: don&#x27;t update the load of an interrupt vector being freed</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-27</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/270">#270 tests: add syscall_filter_test for restrict_syscalls()</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-04</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/186">#186 kernel: add restrict_syscalls(), a per-team syscall filter</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-28</span></li>
+</ul></details>
+<details><summary><strong>arm64 and PinePhone</strong> <span class="meta">7 PRs, 6 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/581">#581 pinephone: SD image and QEMU scripts, documentation</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-01</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/580">#580 goodix_touch: Goodix GT9xx touchscreens on the Allwinner A64</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/579">#579 efi/arm64: bring up the PinePhone panel in the loader</a> <span class="chip pushed">Open</span> <span class="meta">2026-11-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/578">#578 sunxi_mmc: Allwinner SD/MMC host driver, with A64 support</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/577">#577 arm64: work around the Allwinner A64 timer erratum</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/576">#576 arm64: cache, ASID and EFI runtime fixes for real hardware</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/575">#575 efi/arm64: accept PSCI 0.2 device tree nodes</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-29</span></li>
+</ul></details>
+<details><summary><strong>Wireless and networking</strong> <span class="meta">5 PRs, 5 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/609">#609 atheros10kwifi: fixes for reloading the driver</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-25</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/283">#283 atheros10kwifi: delete old BSS peers before joining a new BSS</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-06</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/230">#230 freebsd_wlan: also return the vap&#x27;s own SSIDs first in scan results</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-28</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/200">#200 atheros10kwifi: Qualcomm Atheros QCA6174 driver (athp)</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-28</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/199">#199 freebsd compat: five fixes for FreeBSD-derived wifi drivers</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-27</span></li>
+</ul></details>
+<details><summary><strong>Input and other drivers</strong> <span class="meta">5 PRs, 4 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/546">#546 hid_shared: count the clicks of a tablet&#x27;s tip switch</a> <span class="chip local">Draft</span> <span class="meta">2026-11-20</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/236">#236 i2c_elan: track fingers so drags and scrolls do not jump</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/235">#235 amd_acp: speaker driver for AMD Stoney Ridge Chromebooks</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/234">#234 pch_i2c: skip ACPI children without I2C resources</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-30</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/198">#198 i2c_elan: native Elan I2C protocol, for Chromebook touchpads</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-27</span></li>
+</ul></details>
+<details><summary><strong>Packages and build</strong> <span class="meta">10 PRs, 6 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/647">#647 package_daemon: answer early location info requests after the scan</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-26</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/611">#611 build: take wpa_supplicant from RenkuOSPorts on x86_64</a> <span class="chip pushed">Open</span> <span class="meta">2026-11-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/607">#607 build: ship atheros10kwifi and its QCA6174 firmware in the image</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-27</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/485">#485 pkgman: hold packages at the version installed</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-27</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/356">#356 package kit: let FullSync() reinstall packages that are up to date</a> <span class="chip closed">Closed</span> <span class="meta">2026-11-10</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/355">#355 package_daemon: reactivate a package replaced by a same-named file</a> <span class="chip closed">Closed</span> <span class="meta">2026-11-10</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/354">#354 pkgman: reinstall and full-sync --reinstall to mend damaged packages</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-12</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/242">#242 pkgman: add autoremove, mark-auto and mark-explicit commands</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/241">#241 libpackage: remove dependencies nobody needs on uninstall</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-03</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/240">#240 libpackage, pkgman: remove dependencies nobody needs on uninstall</a> <span class="chip closed">Closed</span> <span class="meta">2026-10-30</span></li>
+</ul></details>
+<!-- PRS:END -->
 </section>
 
 <section class="project" id="live">

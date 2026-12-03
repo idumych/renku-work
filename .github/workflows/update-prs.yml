@@ -1,0 +1,27 @@
+# Refreshes the list of my RenkuOS pull requests on the page once a day.
+name: Update PR list
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/update_prs.py
+      - name: Commit if it changed
+        run: |
+          # Only the date changes when nothing else did; don't commit for that.
+          if git diff --quiet || [ "$(git diff -U0 | grep -c '^[-+][^-+]')" -le 2 ]; then
+            echo "no change"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update the PR list"
+          git push
