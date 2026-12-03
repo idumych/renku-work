@@ -92,6 +92,8 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<a href="#swap">Swap accounting</a>
 			<a href="#zram">zram</a>
 			<a href="#radeon">Radeon 3D</a>
+			<a href="#pinephone">PinePhone</a>
+			<a href="#mobile">Renku Mobile</a>
 			<a href="#wire">Wire race</a>
 			<a href="#s3">Suspend</a>
 			<a href="#live">Live activity</a>
@@ -182,6 +184,66 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<div class="links">
 		<a href="https://github.com/RenkuOS/Source/pulls?q=is%3Apr+radeon_hd+author%3Aidumych">The radeon_hd PRs</a>
 		<a href="https://github.com/idumych/mesa-renku">Mesa back end</a>
+	</div>
+</section>
+
+<section class="project" id="pinephone">
+	<div class="head"><h2>PinePhone port</h2><span class="chip merged">Mostly merged</span></div>
+	<div class="grid with-art">
+		<div>
+			<p class="lead">Renku running on the original PinePhone (Allwinner A64, arm64): it boots to the desktop on all four CPUs, with the touchscreen working.</p>
+			<h3>In Renku's main branch</h3>
+			<ul>
+				<li>The EFI loader accepts the phone's PSCI 0.2 firmware node, which secondary CPUs needed (#575).</li>
+				<li>arm64 cache, ASID and EFI runtime fixes for real hardware (#576), and a workaround for the A64's timer erratum (#577).</li>
+				<li>A new SD/MMC host driver for Allwinner chips (#578) and a Goodix touchscreen driver (#580).</li>
+				<li>Scripts that build a bootable SD card image, with documentation (#581).</li>
+			</ul>
+			<p>Still open: #579, which turns the panel on in the loader so boot messages are visible.</p>
+			<h3>On my fork, tested on the phone</h3>
+			<ul>
+				<li>Power key, volume keys and a battery meter, through the AXP803 power chip.</li>
+				<li>Charging. The power chip refused to charge, reporting "battery too hot", because the battery's temperature sensor didn't match its defaults. Fixed by setting the right temperature window.</li>
+			</ul>
+			<h3>In progress, not yet verified</h3>
+			<ul>
+				<li>CPU frequency scaling and thermal throttling.</li>
+				<li>Wi-Fi: the Realtek RTL8723CS on the SDIO bus.</li>
+			</ul>
+			<div class="links">
+				<a href="https://github.com/RenkuOS/Source/pulls?q=is%3Apr+author%3Aidumych+575..581">The PinePhone PRs</a>
+				<a href="https://github.com/idumych/Source/commits/pinephone/a64-main">Fork branch (pinephone/a64-main)</a>
+			</div>
+		</div>
+		<figure class="art">
+			<img src="assets/pinephone-home.jpg" alt="Photo of an original PinePhone showing the Renku Mobile home screen with a clock and app icons" loading="lazy">
+			<figcaption>Renku with Renku Mobile, on a real PinePhone.</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="project" id="mobile">
+	<div class="head"><h2>Renku Mobile</h2><span class="chip pushed">Released</span></div>
+	<div class="grid with-art">
+		<div>
+			<p class="lead">A phone interface for Renku in the style of Plasma Mobile: one app, MobileShell, takes the place of Tracker's desktop and the Deskbar.</p>
+			<ul>
+				<li>A status bar, home screen and app drawer. A navigation bar gives a task switcher, home and close.</li>
+				<li>An action drawer with quick settings. App windows go full screen and borderless between the panels.</li>
+				<li>An on-screen keyboard that comes up when a text field is focused. It has a Terminal layout, a Corners layout with flick-for-symbols, swipe typing, colour emoji, and on-device dictation (whisper.cpp).</li>
+				<li>Touch handling: taps click, and a long press right-clicks.</li>
+				<li>Runs in QEMU at the PinePhone's 720×1440 from the x86_64 release ISO, and on a real PinePhone with the arm64 port above.</li>
+			</ul>
+			<div class="links">
+				<a href="https://idumych.github.io/RenkuMobile/">Renku Mobile's own page</a>
+				<a href="https://github.com/idumych/RenkuMobile">Source</a>
+				<a href="https://github.com/idumych/RenkuMobile/releases">Releases</a>
+			</div>
+		</div>
+		<figure class="art">
+			<img src="assets/renku-mobile-home.png" alt="Screenshot of the Renku Mobile home screen at 720 by 1440, with a clock, favourite apps and a dock" loading="lazy">
+			<figcaption>The home screen, in QEMU at 720×1440.</figcaption>
+		</figure>
 	</div>
 </section>
 
