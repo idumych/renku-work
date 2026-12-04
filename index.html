@@ -154,7 +154,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="oom">
-	<div class="head"><h2>OOM killer</h2><span class="chip pushed">Pushed</span><span class="chip testing">Test image out</span></div>
+	<div class="head"><h2>OOM killer</h2><span class="chip pushed">In review (#967)</span><span class="chip testing">Test image out</span></div>
 	<div class="grid with-art">
 		<div>
 			<p class="lead">When memory runs out, Renku used to let whichever program asked next fail. That was often app_server or Tracker, and the desktop went with them. Now the kernel kills the program holding the most memory and leaves the system alone.</p>
@@ -198,7 +198,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="swap">
-	<div class="head"><h2>Swap accounting fixes</h2><span class="chip pushed">Pushed</span></div>
+	<div class="head"><h2>Swap accounting fixes</h2><span class="chip pushed">In review (#966)</span></div>
 	<p class="lead">Five bugs in the swap code inherited from Haiku. The worst made swap look full while it was mostly free, or crashed the kernel once it really was nearly full.</p>
 	<ul>
 		<li><strong>Reservations never given back.</strong> When a swapped-out page was read back in and used, its slot was freed, but the space reserved for it was not. Under memory pressure swap "filled up" with free slots behind it. Every write to swap then failed, and programs being killed took minutes to die.</li>
@@ -219,8 +219,56 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	</div>
 </section>
 
+<section class="project" id="scsi">
+	<div class="head"><h2>Lost disk writes under memory pressure</h2><span class="chip pushed">In review (#955)</span></div>
+	<p class="lead">A bug in the SCSI disk driver, inherited from Haiku, could make a failed write look as if it had worked. The file system then believed the data was saved while the disk still held zeros.</p>
+	<ul>
+		<li><strong>Symptom:</strong> after heavy memory pressure, BFS couldn't read back a file written just before ("inode … could not be read: Bad data!"). About 1 run in 10 of the OOM-killer test at 1 GiB of RAM.</li>
+		<li><strong>Cause:</strong> when the driver was too short of memory to even start a transfer, it never set the "bytes transferred" count, leaving whatever was on the stack. The I/O layer added that garbage to the request, saw it as complete, and the block cache marked the block clean. The scheduler had split the write in two, and the second half was the one lost.</li>
+		<li><strong>Fix:</strong> the count starts at zero, so a failed transfer reports 0 bytes and the block is written again. 10 lines in 3 files.</li>
+	</ul>
+	<table>
+		<tr><th>How it was tested</th><th>Result</th></tr>
+		<tr><td>Hunting: 6 QEMU VMs in parallel, many runs each, with a trace of the lost block kept in a kernel ring buffer (logging to the serial port changed the timing and hid the bug)</td><td>Showed BFS wrote the block, the driver "succeeded", and the block never reached the disk</td></tr>
+		<tr><td>Before the fix, OOM-killer test at 1 GiB</td><td>about 1 run in 10 lost a block</td></tr>
+		<tr><td>After the fix</td><td>60 of 60 runs clean; in one, the failure path fired 70 times, every failure reported 0 bytes, nothing lost</td></tr>
+		<tr><td>Awase build VM (8 CPUs, 13 GB) building WebKit and LLVM at 8 jobs</td><td>builds complete with no lost blocks. (A WebKit build that failed on Dec 3 with a corrupted build file now builds; this bug may have caused that, but it wasn't proven.)</td></tr>
+	</table>
+	<p class="meta">Not yet run on real hardware with the fix.</p>
+</section>
+
+<section class="project" id="burst-scheduler">
+	<div class="head"><h2>Keeping the desktop responsive during builds</h2><span class="chip local">Local</span><span class="chip testing">VM-tested</span></div>
+	<p class="lead">A change to the scheduler so that programs that run briefly and then wait (the desktop, input, drawing) get the CPU ahead of programs that compute without pause (compilers), even when a build is using every core.</p>
+	<ul>
+		<li><strong>The idea</strong> comes from BORE, a scheduler patch for Linux. Its code is GPL-2.0, which Renku's licence policy keeps out of the kernel, so this is written from scratch from BORE's description only.</li>
+		<li><strong>How it works:</strong> a thread loses one priority level for each doubling of the CPU time it has used since it last slept, beyond 1 ms. It keeps a history of its past bursts, so one short burst doesn't make a compiler look interactive. New threads start from the average burst of the threads their program started before, so a build's tenth compiler starts out already lower than the desktop.</li>
+		<li><strong>Switch:</strong> <code>scheduler_burst false</code> in the kernel settings brings back the old behaviour.</li>
+	</ul>
+	<p>How it was tested: a new test, <code>scheduler_latency_test</code>, runs 8 "compiler" threads that keep starting fresh CPU-bound work, plus 2 threads that never sleep, on 8 CPUs, and measures how late threads behaving like a desktop wake up. Each version ran three or more times for 60 s in identical QEMU VMs pinned to the same host cores.</p>
+	<table>
+		<tr><th></th><th>Before</th><th>With the change</th></tr>
+		<tr><td>Wake-ups later than one 60 Hz frame (16.7 ms), per 60 s run</td><td>21–26</td><td>0–3</td></tr>
+		<tr><td>Same, display-priority threads</td><td>2–6</td><td>0</td></tr>
+		<tr><td>1 in 1000 wake-ups is later than</td><td>16–17.6 ms</td><td>7.1 ms</td></tr>
+		<tr><td>Work the build load got done</td><td>7.83 CPUs</td><td>7.84 CPUs</td></tr>
+	</table>
+	<p class="meta">Idle latency is unchanged, and with the switch off it behaves like before. A variant that also exempted desktop threads from an existing priority rotation made typical latency 20× better but added rare 250 ms stalls, so it was dropped. Not yet tried on real hardware.</p>
+</section>
+
+<section class="project" id="smp">
+	<div class="head"><h2>Measuring multi-core scaling</h2><span class="chip local">Investigating</span></div>
+	<p class="lead">People report that Renku gets slow with many CPU cores. A benchmark that gives every thread the same amount of work, run with 1, 2, 4 and 8 threads, shows which kinds of work stop scaling.</p>
+	<table>
+		<tr><th>Work (8 CPUs in QEMU)</th><th>1 thread</th><th>8 threads</th></tr>
+		<tr><td>Plain computation</td><td>0.25 s</td><td>0.37 s (scales)</td></tr>
+		<tr><td>Small malloc/free</td><td>0.36 s</td><td>about 200 s</td></tr>
+	</table>
+	<p>Small allocations are the cliff: 8 threads take over 500 times as long as one, against about 1.5 times for computation. Renku's malloc (OpenBSD's) gives threads 7 shared pools, and all pools get memory pages through one shared lock, which fits that result. No change has been made yet: the next step is profiling to see which lock it is.</p>
+</section>
+
 <section class="project" id="bfs-grow">
-	<div class="head"><h2>Growing BFS partitions</h2><span class="chip pushed">In review</span><span class="chip testing">VM-tested</span></div>
+	<div class="head"><h2>Growing BFS partitions</h2><span class="chip pushed">In review (#963–#965)</span><span class="chip testing">VM-tested</span></div>
 	<p class="lead">Make a partition bigger and its BFS volume grows with it, even while it's mounted and in use: from DriveSetup's new <strong>Resize…</strong> or with <code>resizefs &lt;volume&gt; max</code>.</p>
 	<ul>
 		<li><strong>Stays a normal BFS volume.</strong> BFS keeps its free-space bitmap in one piece right after the superblock, with the journal right after it. A grown volume needs a longer bitmap, so it takes those blocks from the front of the journal, which gets shorter. An unmodified Haiku mounts and checks the result cleanly.</li>
