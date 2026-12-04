@@ -111,7 +111,6 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<a href="#powerdesk">PowerDesk</a>
 			<a href="#powerrenku">Power Renku</a>
 			<a href="#powerapps">Power apps</a>
-			<a href="#powernet">PowerNet</a>
 			<a href="#shields">Shields</a>
 			<a href="#hokku">Hokku</a>
 			<a href="#wire">Wire race</a>
@@ -458,43 +457,6 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<tr><td><a href="https://github.com/idumych/powerplay"><strong>PowerPlay</strong></a></td><td>An audio player in the spirit of SoundPlay, with a Deskbar VU meter and Winamp 2.x skins.</td><td><a href="https://github.com/idumych/powerplay/releases/latest">0.2.0</a></td></tr>
 		<tr><td><a href="https://github.com/idumych/PowerPaint"><strong>PowerPaint</strong></a></td><td>A native Haiku port of JS Paint, the web remake of MS Paint.</td><td><a href="https://github.com/idumych/PowerPaint/releases/latest">0.1.0</a></td></tr>
 	</table>
-</section>
-
-<section class="project" id="powernet">
-	<div class="head"><h2>PowerNet: a NetPositive-style browser</h2><span class="chip pushed">Released 0.1.0</span></div>
-	<p class="lead">A web browser for Haiku and Renku that looks and works like NetPositive, the browser of BeOS 5, running on UXP (the engine behind Basilisk and Pale Moon) with my Haiku port of it.</p>
-	<ul>
-		<li><strong>NetPositive's layout, measured on BeOS 5:</strong> its menus (names, order, shortcuts), tool bar buttons in even 39 px slots, the always-shown scroll bar and the status strip. A script compares PowerNet's windows with those measurements. The controls are Haiku's own, so it follows your appearance settings.</li>
-		<li><strong>Windows:</strong> Find, Open Location, Downloads, Preferences (NetPositive's five panes) and About.</li>
-		<li><strong>Bookmarks are Tracker files</strong> with <code>META:url</code> and <code>META:title</code>, as NetPositive kept them, so Tracker shows, sorts and queries them; NetPositive's and WebPositive's bookmark files work too.</li>
-		<li><strong>Shields built in</strong> (below), with its own tool bar button, a count of what was blocked and a per-site switch.</li>
-		<li><strong>Fonts:</strong> ships TeX Gyre Heros, Termes and Cursor, free fonts of the same designs as NetPositive's Swis721, Dutch801 and Courier.</li>
-		<li><strong>The engine work</strong> (<a href="https://github.com/idumych/uxp-haiku">uxp-haiku</a>): a native Haiku widget layer, native theme drawn with Haiku's control look, IPC shared memory through <code>shm_open</code>, audio input through BMediaRecorder, WebGL through OSMesa, notifications, downloads tagged for Tracker, drag and drop to Tracker.</li>
-	</ul>
-	<table>
-		<tr><th>How it was tested</th><th>Result</th></tr>
-		<tr><td>Haiku R1/beta6 x86_64, QEMU/KVM, clean install of the release package</td><td>installs; HTTP and HTTPS pages, forms; Shields blocks 3 trackers on a fresh profile's first page; Find, Open Location, Back/Forward, bookmarks (a 121-character Japanese title cut to BFS's limit), downloads, a second instance and opening files in the running one; logs clean</td></tr>
-		<tr><td>Renku OS arm64 nightly, in QEMU (emulated, not on hardware)</td><td>installs, starts, HTTP and HTTPS pages and forms work once the guest's clock is set (the arm64 image boots in 1970)</td></tr>
-	</table>
-	<h3>Making it faster</h3>
-	<p>Benchmarked with BrowserBench (Speedometer 3.1, JetStream 2.2, MotionMark 1.3.2) served locally, against Firefox 161 for Haiku in the same VM: Haiku R1/beta6 x86_64 in QEMU/KVM, 4 CPUs, 6 GB, software rendering. The host was running other VMs, so only runs taken back to back are compared, and the numbers are rough.</p>
-	<ul>
-		<li><strong>Two Speedometer tests didn't run</strong> (pushed, not in a release yet): the engine now supports <code>Intl.NumberFormat</code> with <code>style: "unit"</code>, which the charts test needs, and pages default to a 16 px font as in other browsers, which another test assumed. The first PowerNet score (3.1) was flattered by those two tests stopping early.</li>
-		<li><strong>Build settings</strong> (local, not committed yet): full compiler optimisation, JavaScript trace logging left out, and the mimalloc allocator instead of Haiku's malloc on x86_64. Back to back against the same build without them: Speedometer about +28%, MotionMark about +26%, JetStream about +15% (that one not back to back). With Haiku's malloc, 3 of 5 full JetStream runs crashed or hung; with mimalloc none did.</li>
-		<li><strong>Tried and dropped</strong>, as they gained nothing: WebAssembly through the optimising JIT, two style-system shortcuts, and Skia instead of cairo for the canvas (MotionMark 292 against 341).</li>
-	</ul>
-	<table>
-		<tr><th>Back to back on a busy host</th><th>PowerNet</th><th>Firefox 161</th></tr>
-		<tr><td>Speedometer 3.1, before</td><td>3.1 (two tests not running)</td><td>13.6–14.2</td></tr>
-		<tr><td>Speedometer 3.1, with the fixes and build settings</td><td>2.6</td><td>8.5 (3.3× faster; was 4.4×)</td></tr>
-		<tr><td>JetStream 2.2, before</td><td>73</td><td>180–187</td></tr>
-		<tr><td>JetStream 2.2, with the build settings</td><td>70</td><td>155 (2.2× faster; was 2.5×)</td></tr>
-	</table>
-	<p class="meta">Firefox is still clearly faster. Most of the Speedometer gap is UXP's older style system (CSS selector matching was about 20% of a profiled test), and WebAssembly is far behind (JetStream's wasm part: about 17 against 97). MotionMark needs a rerun on a quiet host before it can be compared. No run has been on real hardware yet.</p>
-	<div class="links">
-		<a href="https://github.com/idumych/powernet">Repository</a>
-		<a href="https://github.com/idumych/powernet/releases/latest">Release 0.1.0</a>
-	</div>
 </section>
 
 <section class="project" id="shields">
