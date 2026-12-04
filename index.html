@@ -162,7 +162,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<ul>
 				<li>Kills the user team holding the most memory once less than 8 MiB is left. System servers are recognised by their real executable path, which can't be faked with <code>..</code> or links.</li>
 				<li>Memory that app_server keeps for an app, such as its bitmaps, counts against that app.</li>
-				<li>Also acts when nothing frees pages anymore (memory locked in RAM, swap failing), even while the memory figure looks fine.</li>
+				<li>Also acts when nothing frees pages anymore (swap failing, pages that won't compress), or when nearly all RAM is locked in by a program, even while the memory figure looks fine.</li>
 				<li>Helps its victim die: a thread being killed may use the page reserve for small requests, and large waits can be interrupted.</li>
 				<li>Programs waiting for memory wait for the victim's memory instead of failing.</li>
 				<li>notification_server says what was quit and how much it used. <code>oom_killer false</code> in the kernel settings turns it off.</li>
@@ -173,6 +173,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 				<tr><td>No swap: memory, bitmap and locked-memory hogs</td><td>5/5; desktop untouched</td></tr>
 				<tr><td>2 GiB swap, same rounds</td><td>5/5; desktop untouched</td></tr>
 				<tr><td>Killer switched off (control)</td><td>5/5 fail, as expected</td></tr>
+				<tr><td>With zram and a swap file: memory hog, locked-memory hog</td><td>2 runs, all passed; desktop untouched</td></tr>
 			</table>
 			<p>Four code reviews found and fixed real bugs along the way, among them a kernel crash, a deadlock where the victim couldn't die, and forged notifications. It has not been run on real hardware yet. That's what the test image is for.</p>
 			<div class="links">
@@ -214,7 +215,14 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li>The swap code now tells a device when a slot is freed, so zram drops pages nobody needs anymore.</li>
 		<li>Turned on with <code>zram true</code> in the virtual memory settings. It's used before the swap file and works when booting from read-only media.</li>
 	</ul>
-	<p>In QEMU, 5,018 test pages were swapped out and read back byte for byte, and all were released when freed. A combined zram and OOM killer test image is being built for real hardware.</p>
+	<p>In QEMU (1 GiB RAM), zram and the OOM killer have been tested together, with zram first and a swap file behind it. Two runs on the same image both passed:</p>
+	<ul>
+		<li>About 85 MiB went into zram at once, compressed to about 20 MiB.</li>
+		<li>Every page came back byte for byte. No write failed for lack of memory, and pages that don't compress stayed in RAM as intended.</li>
+		<li>A memory hog was killed within 30 s. A program locking all of RAM was killed within 2 s. That case once froze the system for 40 minutes, until the OOM killer learned to watch for locked memory.</li>
+		<li>app_server, Tracker, Deskbar and registrar kept running throughout.</li>
+	</ul>
+	<p>Next is a run on real hardware.</p>
 		</div>
 		<figure class="art">
 			<img src="assets/zram-poster.jpg" alt="Comic-style poster titled Renku Z RAM, Chapter: Kernel to RAM Swap: a spiky-haired fighter punches forward while blocks labelled Kernel and RAM swap places around him" loading="lazy">
