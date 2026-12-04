@@ -205,7 +205,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="zram">
-	<div class="head"><h2>zram: compressed swap in RAM</h2><span class="chip local">Local</span><span class="chip testing">Testing</span></div>
+	<div class="head"><h2>zram: compressed swap in RAM</h2><span class="chip pushed">Pushed</span><span class="chip testing">Test image out</span></div>
 	<div class="grid with-art">
 		<div>
 	<p class="lead">A new driver that swaps to compressed memory instead of disk, so a machine with little RAM can keep more running and swap without wearing out flash.</p>
@@ -222,7 +222,11 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li>A memory hog was killed within 30 s. A program locking all of RAM was killed within 2 s. That case once froze the system for 40 minutes, until the OOM killer learned to watch for locked memory.</li>
 		<li>app_server, Tracker, Deskbar and registrar kept running throughout.</li>
 	</ul>
-	<p>Next is a run on real hardware.</p>
+	<p>Next is real hardware. There's a test image for that, with the OOM killer and the swap fixes, for x86_64 and arm64.</p>
+	<div class="links">
+		<a href="https://github.com/idumych/Source/releases/tag/renku-zram-test-1">zram test image</a>
+		<a href="https://github.com/idumych/Source/commits/zram/test-combined">Commits (zram/test-combined)</a>
+	</div>
 		</div>
 		<figure class="art">
 			<img src="assets/zram-poster.jpg" alt="Comic-style poster titled Renku Z RAM, Chapter: Kernel to RAM Swap: a spiky-haired fighter punches forward while blocks labelled Kernel and RAM swap places around him" loading="lazy">
@@ -563,7 +567,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 
 <script>
 // Branches on the fork shown in the live section; add one when it's pushed.
-const branches = ["oom/killer"];
+const branches = ["oom/killer", "zram/test-combined"];
 
 function item(text, href, meta) {
 	const li = document.createElement("li");
