@@ -184,7 +184,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 				<li><strong>Fixed: a kernel panic in the OOM killer's own code.</strong> A program being killed while it waited for memory could be woken from the wrong wait, as if it held a lock it didn't. Page waits now go through a condition variable. Before the fix it panicked about once in 30 runs. After it, none in over 100.</li>
 				<li><strong>Fixed: lost filesystem blocks under extreme memory pressure.</strong> In about 1 run in 10 at 1 GiB, a file written just before the memory tests later couldn't be read back. The cause was in the SCSI disk driver, inherited from Haiku: when it was too short of memory to even start a write, it left the "bytes written" count uninitialised, so the failed write could look complete. The filesystem then marked the block as saved while the disk kept zeros. The count now starts at zero, so the failure is reported and the block is written again. Before the fix: about 1 run in 10. After it: 0 in 60, with the failure path seen firing and handled. <a href="https://github.com/idumych/Source/commits/scsi/bytes-transferred">Commit (scsi/bytes-transferred)</a></li>
 			</ul>
-			<p><strong>What it's for: Awase's build machine on all its cores.</strong> Awase builds Renku packages in a VM, and without an OOM killer it had to run fewer jobs than cores: when a big build like LLVM ran out of memory, page faults failed and the compilers crashed. The build VM now runs a kernel with the OOM killer, the swap fixes and the disk-driver fix, on 8 cores and 13 GB. cmake built there with 8 compilers at once and no retries. An 8-job LLVM build is the next test.</p>
+			<p><strong>What it's for: Awase's build machine on all its cores.</strong> Awase builds Renku packages in a VM, and without an OOM killer it had to run fewer jobs than cores: when a big build like LLVM ran out of memory, page faults failed and the compilers crashed. The build VM now runs a kernel with the OOM killer, the swap fixes and the disk-driver fix, on 8 cores and 13 GB. cmake built there with 8 compilers at once and no retries, and so did LLVM 23, the build that used to crash: all its packages, no OOM kill, no panic. (Its one retry was the VM's 60 GB disk filling up at the peak, not memory.)</p>
 			<div class="links">
 				<a href="https://github.com/idumych/Source/releases/tag/renku-oom-killer-test-1">Test image: x86_64 and arm64</a>
 				<a href="https://github.com/idumych/Source/commits/oom/killer">Commits (oom/killer)</a>
@@ -217,6 +217,23 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<div class="links">
 		<a href="https://github.com/idumych/Source/commits/vm/swap-accounting">Commits (vm/swap-accounting)</a>
 	</div>
+</section>
+
+<section class="project" id="bfs-grow">
+	<div class="head"><h2>Growing BFS partitions</h2><span class="chip local">Local</span><span class="chip testing">VM-tested</span></div>
+	<p class="lead">Make a partition bigger and its BFS volume grows with it, even while it's mounted and in use: from DriveSetup's new <strong>Resize…</strong> or with <code>resizefs &lt;volume&gt; max</code>.</p>
+	<ul>
+		<li><strong>Stays a normal BFS volume.</strong> BFS keeps its free-space bitmap in one piece right after the superblock, with the journal right after it. A grown volume needs a longer bitmap, so it takes those blocks from the front of the journal, which gets shorter. An unmodified Haiku mounts and checks the result cleanly.</li>
+		<li><strong>The limit:</strong> the journal keeps at least 1024 blocks, so with the usual 2 KiB blocks a volume can grow by about 96 GiB (more with 4 KiB blocks). Shrinking isn't supported yet: BFS file IDs are disk positions, so files would have to be renumbered.</li>
+		<li><strong>Bugs fixed on the way</strong>, all inherited: resizing through the disk manager never did anything (the job generator compared the new sizes with themselves); a resized partition's device kept its old size; the allocator's reinitialise function panicked; GPT and MBR announced resizing without implementing it.</li>
+	</ul>
+	<table>
+		<tr><th>Test</th><th>Result</th></tr>
+		<tr><td>On the build host with bfs_shell, 1, 2 and 4 KiB blocks: fill, grow 1 → 4 GiB, fill the new space, remount</td><td>checkfs clean, every file identical; shrinking and growing too far refused</td></tr>
+		<tr><td>A 2.5 TiB volume grown by 10 GiB</td><td>clean, also with unmodified BFS's checkfs</td></tr>
+		<tr><td>QEMU: MBR and GPT disks, 1 → 8 GiB, mounted with files being written, and unmounted</td><td>all 4 passed; checkfs clean; every file intact after remount and after reboot</td></tr>
+		<tr><td>DriveSetup Resize… on a mounted volume</td><td>grew 1 → 4 GiB, file intact, checkfs clean</td></tr>
+	</table>
 </section>
 
 <section class="project" id="zram">
