@@ -167,15 +167,17 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 				<li>Programs waiting for memory wait for the victim's memory instead of failing.</li>
 				<li>notification_server says what was quit and how much it used. <code>oom_killer false</code> in the kernel settings turns it off.</li>
 			</ul>
-			<h3>Testing so far (QEMU with KVM, 1 GiB RAM)</h3>
+			<h3>Testing so far</h3>
 			<table>
 				<tr><th>Run</th><th>Result</th></tr>
 				<tr><td>No swap: memory, bitmap and locked-memory hogs</td><td>5/5; desktop untouched</td></tr>
 				<tr><td>2 GiB swap, same rounds</td><td>5/5; desktop untouched</td></tr>
 				<tr><td>Killer switched off (control)</td><td>5/5 fail, as expected</td></tr>
 				<tr><td>With zram and a swap file: memory hog, locked-memory hog</td><td>2 runs, all passed; desktop untouched</td></tr>
+				<tr><td><strong>Real hardware:</strong> AMD A4-9120C Chromebook, 4 GiB, zram only: memory hog, locked-memory hog</td><td>Both killed (after 123 s and 4 s); desktop untouched</td></tr>
 			</table>
-			<p>Four code reviews found and fixed real bugs along the way, among them a kernel crash, a deadlock where the victim couldn't die, and forged notifications. It has not been run on real hardware yet. That's what the test image is for.</p>
+			<p class="meta">The QEMU runs are on KVM with 1 GiB of RAM.</p>
+			<p>Four code reviews found and fixed real bugs along the way, among them a kernel crash, a deadlock where the victim couldn't die, and forged notifications. The first real-hardware run passed on a Chromebook. The memory hog took 123 s to be killed there, against 25 s in QEMU, which is being looked into.</p>
 			<div class="links">
 				<a href="https://github.com/idumych/Source/releases/tag/renku-oom-killer-test-1">Test image: x86_64 and arm64</a>
 				<a href="https://github.com/idumych/Source/commits/oom/killer">Commits (oom/killer)</a>
@@ -222,7 +224,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li>A memory hog was killed within 30 s. A program locking all of RAM was killed within 2 s. That case once froze the system for 40 minutes, until the OOM killer learned to watch for locked memory.</li>
 		<li>app_server, Tracker, Deskbar and registrar kept running throughout.</li>
 	</ul>
-	<p>Next is real hardware. There's a test image for that, with the OOM killer and the swap fixes, for x86_64 and arm64.</p>
+	<p>First real-hardware run, on an AMD A4-9120C Chromebook with 4 GiB of RAM: no crash, and the desktop kept running. The zram test itself skipped, though. It sized its fill by free memory, which on a 4 GiB machine fit in RAM, so nothing was swapped. The fix is in, and a second test image follows. Meanwhile, during the memory-hog test, zram stored 56 MiB, compressing about 48 MiB of it to 14 MiB.</p>
 	<div class="links">
 		<a href="https://github.com/idumych/Source/releases/tag/renku-zram-test-1">zram test image</a>
 		<a href="https://github.com/idumych/Source/commits/zram/test-combined">Commits (zram/test-combined)</a>
