@@ -197,19 +197,25 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="swap">
-	<div class="head"><h2>Swap accounting fixes</h2><span class="chip local">Local</span></div>
-	<p class="lead">Three bugs in the swap code inherited from Haiku. The worst made swap look full while it was mostly free.</p>
+	<div class="head"><h2>Swap accounting fixes</h2><span class="chip pushed">Pushed</span></div>
+	<p class="lead">Five bugs in the swap code inherited from Haiku. The worst made swap look full while it was mostly free, or crashed the kernel once it really was nearly full.</p>
 	<ul>
 		<li><strong>Reservations never given back.</strong> When a swapped-out page was read back in and used, its slot was freed, but the space reserved for it was not. Under memory pressure swap "filled up" with free slots behind it. Every write to swap then failed, and programs being killed took minutes to die.</li>
 		<li><strong>A backwards size in <code>VMAnonymousCache::Write</code></strong> released swap space where it should have reserved it.</li>
 		<li><strong>Removing a swap file</strong> took back only 1/4096 of the memory it had added.</li>
+		<li><strong>Swap slots lost when processes' memory is merged.</strong> When a forked child exits, its swapped-out pages move to the parent. Where the parent already had swapped pages nearby, the moved ones weren't counted: later the bookkeeping was thrown away while they were still in use. Their contents read back as zeros, and their space was never freed.</li>
+		<li><strong>Swap slots left behind by shrunk memory.</strong> Pages busy with disk I/O while a program shrank its memory kept their swap slots after the memory was gone.</li>
 	</ul>
+	<p>The last two only showed once the first fixes made the accounting exact: filling 22 GB on a 12 GB VM with 12 GB of swap ended in a kernel panic, "swap space exhausted", with space still accounted as free. With all five fixes, the same fill runs until the OOM killer quits the memory hog, and a new stress test (shrinking and deleting memory on 8 threads while swapping) ran 20 minutes without a failure. Without any of the fixes, the same fill hangs the VM with failing swap writes.</p>
 	<p>Found while testing the OOM killer. In the same test (1 GiB RAM, 2 GiB swap, five rounds of memory hogs):</p>
 	<table>
 		<tr><th></th><th>Failed swap writes</th><th>How the hogs were stopped</th></tr>
 		<tr><td>Before</td><td>3,627</td><td>Mostly as a stall fallback; victims sometimes took minutes to die</td></tr>
 		<tr><td>With the fixes</td><td>0</td><td>Memory ran out properly; all 5 killed within about a minute, desktop untouched</td></tr>
 	</table>
+	<div class="links">
+		<a href="https://github.com/idumych/Source/commits/vm/swap-accounting">Commits (vm/swap-accounting)</a>
+	</div>
 </section>
 
 <section class="project" id="zram">
