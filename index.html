@@ -111,6 +111,8 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<a href="#powerdesk">PowerDesk</a>
 			<a href="#powerrenku">Power Renku</a>
 			<a href="#powerapps">Power apps</a>
+			<a href="#powernet">PowerNet</a>
+			<a href="#shields">Shields</a>
 			<a href="#hokku">Hokku</a>
 			<a href="#wire">Wire race</a>
 			<a href="#s3">Suspend</a>
@@ -456,6 +458,49 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<tr><td><a href="https://github.com/idumych/powerplay"><strong>PowerPlay</strong></a></td><td>An audio player in the spirit of SoundPlay, with a Deskbar VU meter and Winamp 2.x skins.</td><td><a href="https://github.com/idumych/powerplay/releases/latest">0.2.0</a></td></tr>
 		<tr><td><a href="https://github.com/idumych/PowerPaint"><strong>PowerPaint</strong></a></td><td>A native Haiku port of JS Paint, the web remake of MS Paint.</td><td><a href="https://github.com/idumych/PowerPaint/releases/latest">0.1.0</a></td></tr>
 	</table>
+</section>
+
+<section class="project" id="powernet">
+	<div class="head"><h2>PowerNet: a NetPositive-style browser</h2><span class="chip pushed">Released 0.1.0</span></div>
+	<p class="lead">A web browser for Haiku and Renku that looks and works like NetPositive, the browser of BeOS 5, running on UXP (the engine behind Basilisk and Pale Moon) with my Haiku port of it.</p>
+	<ul>
+		<li><strong>NetPositive's layout, measured on BeOS 5:</strong> its menus (names, order, shortcuts), tool bar buttons in even 39 px slots, the always-shown scroll bar and the status strip. A script compares PowerNet's windows with those measurements. The controls are Haiku's own, so it follows your appearance settings.</li>
+		<li><strong>Windows:</strong> Find, Open Location, Downloads, Preferences (NetPositive's five panes) and About.</li>
+		<li><strong>Bookmarks are Tracker files</strong> with <code>META:url</code> and <code>META:title</code>, as NetPositive kept them, so Tracker shows, sorts and queries them; NetPositive's and WebPositive's bookmark files work too.</li>
+		<li><strong>Shields built in</strong> (below), with its own tool bar button, a count of what was blocked and a per-site switch.</li>
+		<li><strong>Fonts:</strong> ships TeX Gyre Heros, Termes and Cursor, free fonts of the same designs as NetPositive's Swis721, Dutch801 and Courier.</li>
+		<li><strong>The engine work</strong> (<a href="https://github.com/idumych/uxp-haiku">uxp-haiku</a>): a native Haiku widget layer, native theme drawn with Haiku's control look, IPC shared memory through <code>shm_open</code>, audio input through BMediaRecorder, WebGL through OSMesa, notifications, downloads tagged for Tracker, drag and drop to Tracker.</li>
+	</ul>
+	<table>
+		<tr><th>How it was tested</th><th>Result</th></tr>
+		<tr><td>Haiku R1/beta6 x86_64, QEMU/KVM, clean install of the release package</td><td>installs; HTTP and HTTPS pages, forms; Shields blocks 3 trackers on a fresh profile's first page; Find, Open Location, Back/Forward, bookmarks (a 121-character Japanese title cut to BFS's limit), downloads, a second instance and opening files in the running one; logs clean</td></tr>
+		<tr><td>Renku OS arm64 nightly, in QEMU (emulated, not on hardware)</td><td>installs, starts, HTTP and HTTPS pages and forms work once the guest's clock is set (the arm64 image boots in 1970)</td></tr>
+	</table>
+	<div class="links">
+		<a href="https://github.com/idumych/powernet">Repository</a>
+		<a href="https://github.com/idumych/powernet/releases/latest">Release 0.1.0</a>
+	</div>
+</section>
+
+<section class="project" id="shields">
+	<div class="head"><h2>Shields: ad and tracker blocking</h2><span class="chip pushed">Released 0.1.1</span></div>
+	<p class="lead">A port of Brave's Shields to the Basilisk/UXP add-on system: an optional add-on for Basilisk (not built into it) and built into PowerNet.</p>
+	<ul>
+		<li><strong>Blocking</strong> with EasyList and EasyPrivacy, through a JavaScript port of the design of Brave's <code>adblock-rust</code> engine.</li>
+		<li><strong>De-AMP and tracking redirects:</strong> skips AMP pages and redirect hops, ported from brave-core with Brave's debounce list.</li>
+		<li><strong>Hides leftover ad boxes</strong> on the page.</li>
+		<li><strong>Licence:</strong> MPL-2.0, like the Brave code it ports; provenance is recorded in the repository.</li>
+	</ul>
+	<table>
+		<tr><th>How it was tested</th><th>Result</th></tr>
+		<tr><td>Build checks: the engine and redirect tests, plus an ES2017 syntax check (Basilisk 52's JavaScript)</td><td>pass</td></tr>
+		<tr><td>Basilisk 52.9.0-2 on Haiku x86_64 in QEMU, against a test site with ad images, a tracking pixel, an ad script, hidden boxes, an AMP page and a redirect</td><td>blocked, skipped and hidden as expected; also checked after installing from the release URL</td></tr>
+		<tr><td>In PowerNet 0.1.0's release test</td><td>blocks 3 trackers on a fresh profile and lists them</td></tr>
+	</table>
+	<div class="links">
+		<a href="https://github.com/idumych/basilisk-shields">Repository</a>
+		<a href="https://github.com/idumych/basilisk-shields/releases/latest">Release 0.1.1</a>
+	</div>
 </section>
 
 <section class="project" id="hokku">
