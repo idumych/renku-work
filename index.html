@@ -174,10 +174,16 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 				<tr><td>2 GiB swap, same rounds</td><td>5/5; desktop untouched</td></tr>
 				<tr><td>Killer switched off (control)</td><td>5/5 fail, as expected</td></tr>
 				<tr><td>With zram and a swap file: memory hog, locked-memory hog</td><td>2 runs, all passed; desktop untouched</td></tr>
-				<tr><td><strong>Real hardware:</strong> AMD A4-9120C Chromebook, 4 GiB, zram only: memory hog, locked-memory hog</td><td>Both killed (after 123 s and 4 s); desktop untouched</td></tr>
+				<tr><td><strong>Real hardware, run 1:</strong> AMD A4-9120C Chromebook, 4 GiB, with zram: memory hog, locked-memory hog</td><td>Both killed (after 123 s and 4 s); desktop untouched</td></tr>
+				<tr><td><strong>Real hardware, run 2</strong> (same Chromebook, fixed test): zram fill, memory hog, locked-memory hog</td><td>All 3 passed (hog killed after 128 s, locker after 5 s); desktop untouched</td></tr>
 			</table>
 			<p class="meta">The QEMU runs are on KVM with 1 GiB of RAM.</p>
-			<p>Four code reviews found and fixed real bugs along the way, among them a kernel crash, a deadlock where the victim couldn't die, and forged notifications. The first real-hardware run passed on a Chromebook. The memory hog took 123 s to be killed there, against 25 s in QEMU, which is being looked into.</p>
+			<p>Four code reviews found and fixed real bugs along the way, among them a kernel crash, a deadlock where the victim couldn't die, and forged notifications. Two runs on a Chromebook passed. The memory hog takes about two minutes to be killed there. Timing it showed why: RAM fills in 7 s, then every further 256 MiB takes 20 to 50 s while the system compresses and swaps on the slow CPU, and the killer acts the moment memory runs out.</p>
+			<p>Hunting with dozens of parallel QEMU runs turned up two more bugs:</p>
+			<ul>
+				<li><strong>Fixed: a kernel panic in the OOM killer's own code.</strong> A program being killed while it waited for memory could be woken from the wrong wait, as if it held a lock it didn't. Page waits now go through a condition variable. Before the fix it panicked about once in 30 runs. After it, none in over 100.</li>
+				<li><strong>Being hunted: lost filesystem blocks under extreme memory pressure.</strong> In about 1 run in 10 at 1 GiB, a file written just before the memory tests later can't be read back. A trace shows the filesystem doing everything right: it writes the block, and the disk driver reports success. But the block never reaches the disk, while the other block in the same write does. It only happens while the disk I/O path is itself short of memory, so the search is now in that layer, which Renku inherited from Haiku. It hasn't been seen on the Chromebook.</li>
+			</ul>
 			<div class="links">
 				<a href="https://github.com/idumych/Source/releases/tag/renku-oom-killer-test-1">Test image: x86_64 and arm64</a>
 				<a href="https://github.com/idumych/Source/commits/oom/killer">Commits (oom/killer)</a>
@@ -224,7 +230,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li>A memory hog was killed within 30 s. A program locking all of RAM was killed within 2 s. That case once froze the system for 40 minutes, until the OOM killer learned to watch for locked memory.</li>
 		<li>app_server, Tracker, Deskbar and registrar kept running throughout.</li>
 	</ul>
-	<p>First real-hardware run, on an AMD A4-9120C Chromebook with 4 GiB of RAM: no crash, and the desktop kept running. The zram test itself skipped, though. It sized its fill by free memory, which on a 4 GiB machine fit in RAM, so nothing was swapped. With the fix, a second run on the same Chromebook passed all three tests. 3.6 GiB was filled, 94 MiB of it went into zram at once, and every page came back intact.</p>
+	<p>First real-hardware run, on an AMD A4-9120C Chromebook with 4 GiB of RAM: no crash, and the desktop kept running. The zram test itself skipped, though. It sized its fill by free memory, which on a 4 GiB machine fit in RAM, so nothing was swapped. With the fix, a second run tonight on the same Chromebook passed all three tests. 3.6 GiB was filled, 94 MiB of it went into zram at once, and every page came back intact. app_server, Tracker, Deskbar and registrar kept running.</p>
 	<div class="links">
 		<a href="https://github.com/idumych/Source/releases/tag/renku-zram-test-1">zram test image</a>
 		<a href="https://github.com/idumych/Source/commits/zram/test-combined">Commits (zram/test-combined)</a>
