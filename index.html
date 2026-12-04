@@ -224,7 +224,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li>A memory hog was killed within 30 s. A program locking all of RAM was killed within 2 s. That case once froze the system for 40 minutes, until the OOM killer learned to watch for locked memory.</li>
 		<li>app_server, Tracker, Deskbar and registrar kept running throughout.</li>
 	</ul>
-	<p>First real-hardware run, on an AMD A4-9120C Chromebook with 4 GiB of RAM: no crash, and the desktop kept running. The zram test itself skipped, though. It sized its fill by free memory, which on a 4 GiB machine fit in RAM, so nothing was swapped. The fix is in, and a second test image follows. Meanwhile, during the memory-hog test, zram stored 56 MiB, compressing about 48 MiB of it to 14 MiB.</p>
+	<p>First real-hardware run, on an AMD A4-9120C Chromebook with 4 GiB of RAM: no crash, and the desktop kept running. The zram test itself skipped, though. It sized its fill by free memory, which on a 4 GiB machine fit in RAM, so nothing was swapped. With the fix, a second run on the same Chromebook passed all three tests. 3.6 GiB was filled, 94 MiB of it went into zram at once, and every page came back intact.</p>
 	<div class="links">
 		<a href="https://github.com/idumych/Source/releases/tag/renku-zram-test-1">zram test image</a>
 		<a href="https://github.com/idumych/Source/commits/zram/test-combined">Commits (zram/test-combined)</a>
