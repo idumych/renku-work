@@ -476,6 +476,21 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<tr><td>Haiku R1/beta6 x86_64, QEMU/KVM, clean install of the release package</td><td>installs; HTTP and HTTPS pages, forms; Shields blocks 3 trackers on a fresh profile's first page; Find, Open Location, Back/Forward, bookmarks (a 121-character Japanese title cut to BFS's limit), downloads, a second instance and opening files in the running one; logs clean</td></tr>
 		<tr><td>Renku OS arm64 nightly, in QEMU (emulated, not on hardware)</td><td>installs, starts, HTTP and HTTPS pages and forms work once the guest's clock is set (the arm64 image boots in 1970)</td></tr>
 	</table>
+	<h3>Making it faster</h3>
+	<p>Benchmarked with BrowserBench (Speedometer 3.1, JetStream 2.2, MotionMark 1.3.2) served locally, against Firefox 161 for Haiku in the same VM: Haiku R1/beta6 x86_64 in QEMU/KVM, 4 CPUs, 6 GB, software rendering. The host was running other VMs, so only runs taken back to back are compared, and the numbers are rough.</p>
+	<ul>
+		<li><strong>Two Speedometer tests didn't run</strong> (pushed, not in a release yet): the engine now supports <code>Intl.NumberFormat</code> with <code>style: "unit"</code>, which the charts test needs, and pages default to a 16 px font as in other browsers, which another test assumed. The first PowerNet score (3.1) was flattered by those two tests stopping early.</li>
+		<li><strong>Build settings</strong> (local, not committed yet): full compiler optimisation, JavaScript trace logging left out, and the mimalloc allocator instead of Haiku's malloc on x86_64. Back to back against the same build without them: Speedometer about +28%, MotionMark about +26%, JetStream about +15% (that one not back to back). With Haiku's malloc, 3 of 5 full JetStream runs crashed or hung; with mimalloc none did.</li>
+		<li><strong>Tried and dropped</strong>, as they gained nothing: WebAssembly through the optimising JIT, two style-system shortcuts, and Skia instead of cairo for the canvas (MotionMark 292 against 341).</li>
+	</ul>
+	<table>
+		<tr><th>Back to back on a busy host</th><th>PowerNet</th><th>Firefox 161</th></tr>
+		<tr><td>Speedometer 3.1, before</td><td>3.1 (two tests not running)</td><td>13.6–14.2</td></tr>
+		<tr><td>Speedometer 3.1, with the fixes and build settings</td><td>2.6</td><td>8.5 (3.3× faster; was 4.4×)</td></tr>
+		<tr><td>JetStream 2.2, before</td><td>73</td><td>180–187</td></tr>
+		<tr><td>JetStream 2.2, with the build settings</td><td>70</td><td>155 (2.2× faster; was 2.5×)</td></tr>
+	</table>
+	<p class="meta">Firefox is still clearly faster. Most of the Speedometer gap is UXP's older style system (CSS selector matching was about 20% of a profiled test), and WebAssembly is far behind (JetStream's wasm part: about 17 against 97). MotionMark needs a rerun on a quiet host before it can be compared. No run has been on real hardware yet.</p>
 	<div class="links">
 		<a href="https://github.com/idumych/powernet">Repository</a>
 		<a href="https://github.com/idumych/powernet/releases/latest">Release 0.1.0</a>
