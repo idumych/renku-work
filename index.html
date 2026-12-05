@@ -95,7 +95,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<div class="wrap">
 		<h1>Renku OS work log</h1>
 		<p>What I'm building for <a href="https://github.com/RenkuOS/Source">Renku OS</a>, an independent fork of Haiku: kernel memory handling, drivers and power management. Each part says where it stands and what testing it has had. "Merged" is in Renku's main branch; "pushed" is on my fork; "local" isn't public yet.</p>
-		<div class="updated">Last updated: <strong id="updated">4 December 2026</strong>. The live section at the bottom updates itself.</div>
+		<div class="updated">Last updated: <strong id="updated">5 December 2026</strong>. The live section at the bottom updates itself.</div>
 		<nav>
 			<a href="#compositor">Compositor</a>
 			<a href="#oom">OOM killer</a>
@@ -327,11 +327,13 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<ul>
 		<li>The kernel driver loads the firmware through the SMU and runs the graphics ring with interrupt-driven fences. It gives each client its own GPU address space, buffer objects and command submission through a render node.</li>
 		<li>Mesa's radeonsi driver with the ACO compiler draws through it. GLTeapot runs at a smooth 60 fps on a real Chromebook.</li>
+		<li>The Mesa side is now a RenkuOSPorts pull request (#46, ready for review): Mesa 26.3.1 with radeonsi for the render node. Its packages, built on Renku, passed on the Chromebook: GL apps on the GPU, 223 fps in a windowed benchmark, and llvmpipe when there's no render node.</li>
 		<li>All eleven PRs are merged (#739 to #749), the last ones after review fixes: a lock-dropping race in <code>va_map()</code>, AMD's licence notices, and x86-only code kept out of the riscv64 build.</li>
 	</ul>
 	<div class="links">
 		<a href="https://github.com/RenkuOS/Source/pulls?q=is%3Apr+radeon_hd+author%3Aidumych">The radeon_hd PRs</a>
 		<a href="https://github.com/idumych/mesa-renku">Mesa back end</a>
+		<a href="https://github.com/RenkuOS/RenkuOSPorts/pull/46">RenkuOSPorts#46</a>
 	</div>
 </section>
 
@@ -422,19 +424,21 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="powerrenku">
-	<div class="head"><h2>Power Renku</h2><span class="chip pushed">Released 7</span></div>
-	<p class="lead">My unofficial Renku respin: a bootable x86_64 image for trying work together before it is in Renku, much of it still in review. Seven releases since 7 November.</p>
+	<div class="head"><h2>Power Renku</h2><span class="chip pushed">Released 8</span></div>
+	<p class="lead">My unofficial Renku respin: a bootable x86_64 image for trying work together before it is in Renku, much of it still in review. Eight releases since 7 November.</p>
 	<ul>
 		<li>The composited desktop with shadows, see-through dragging and wobbly windows turned on, plus glass behind windows, tear-free page flipping, screen rotation and transparent windows.</li>
 		<li>Its own Renku Light theme and wallpaper, PowerDesk as the Deskbar, and the Power apps below on the Desktop.</li>
 		<li>Updates are safe: every package the image builds or patches itself is held with <code>pkgman hold</code> (#485, now in Renku), so SoftwareUpdater and <code>pkgman full-sync</code> leave them alone.</li>
 		<li>Open pull requests are merged in as they stand on the day of the release, such as the connection filter (#678) that PowerSnitch needs.</li>
+		<li><strong>Power Renku 8</strong> (5 December): PowerNet as the default browser; the kernel work of the past days (zram, the OOM killer #967, the swap fixes #966, the burst scheduler #978, growing partitions #963 to #965); the desktop cube; a fix for packages' first-boot setup, which hadn't run since Power Renku 7; Power Theme 1.3.4-2, which keeps the Desktop's icon names readable on every workspace; and the icons in a column down the left side. Tested in QEMU/KVM.</li>
 	</ul>
 	<figure class="wide">
-		<img src="assets/power-renku-7.png" alt="Power Renku 7 desktop: a peach wallpaper reading Power Renku 7, app icons along the top, the welcome note open in the middle, and PowerDesk along the bottom" loading="lazy">
-		<figcaption>Power Renku 7 as it starts.</figcaption>
+		<img src="assets/power-renku-8.jpg" alt="Power Renku 8 desktop: a dark blue wallpaper with lightning reading Power Renku 8, app icons in a column down the left, the welcome note open in the middle, and PowerDesk along the bottom" loading="lazy">
+		<figcaption>Power Renku 8 as it starts.</figcaption>
 	</figure>
 	<div class="links">
+		<a href="https://github.com/idumych/power-theme/releases/tag/power-renku-8">Power Renku 8</a>
 		<a href="https://github.com/idumych/power-theme/releases/tag/power-renku-7">Power Renku 7</a>
 		<a href="https://github.com/idumych/power-theme/releases?q=power-renku">All Power Renku releases</a>
 	</div>
@@ -684,7 +688,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 
 <script>
 // Branches on the fork shown in the live section; add one when it's pushed.
-const branches = ["oom/killer", "zram/test-combined"];
+const branches = ["oom/killer", "zram/test-combined", "power-renku-8"];
 
 function item(text, href, meta) {
 	const li = document.createElement("li");
