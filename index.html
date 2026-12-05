@@ -244,7 +244,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="burst-scheduler">
-	<div class="head"><h2>Keeping the desktop responsive during builds</h2><span class="chip local">Local</span><span class="chip testing">VM-tested</span></div>
+	<div class="head"><h2>Keeping the desktop responsive during builds</h2><span class="chip pushed">Draft PR (#978)</span><span class="chip testing">VM-tested</span></div>
 	<p class="lead">A change to the scheduler so that programs that run briefly and then wait (the desktop, input, drawing) get the CPU ahead of programs that compute without pause (compilers), even when a build is using every core.</p>
 	<ul>
 		<li><strong>The idea</strong> comes from BORE, a scheduler patch for Linux. Its code is GPL-2.0, which Renku's licence policy keeps out of the kernel, so this is written from scratch from BORE's description only.</li>
