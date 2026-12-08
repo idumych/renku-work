@@ -95,7 +95,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<div class="wrap">
 		<h1>Renku OS work log</h1>
 		<p>What I'm building for <a href="https://github.com/RenkuOS/Source">Renku OS</a>, an independent fork of Haiku: kernel memory handling, drivers and power management. Each part says where it stands and what testing it has had. "Merged" is in Renku's main branch; "pushed" is on my fork; "local" isn't public yet.</p>
-		<div class="updated">Last updated: <strong id="updated">5 December 2026</strong>. The live section at the bottom updates itself.</div>
+		<div class="updated">Last updated: <strong id="updated">8 December 2026</strong>. The live section at the bottom updates itself.</div>
 		<nav>
 			<a href="#compositor">Compositor</a>
 			<a href="#oom">OOM killer</a>
@@ -109,6 +109,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 			<a href="#pinephone">PinePhone</a>
 			<a href="#mobile">Renku Mobile</a>
 			<a href="#powerdesk">PowerDesk</a>
+			<a href="#cups">Printing with CUPS</a>
 			<a href="#powerrenku">Power Renku</a>
 			<a href="#powerapps">Power apps</a>
 			<a href="#shields">Shields</a>
@@ -420,6 +421,21 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<div class="links">
 		<a href="https://github.com/idumych/PowerDesk">Source</a>
 		<a href="https://github.com/idumych/PowerDesk/releases/tag/v0.1.0">Release 0.1.0</a>
+	</div>
+</section>
+
+<section class="project" id="cups">
+	<div class="head"><h2>Printing with CUPS</h2><span class="chip pushed">Pushed</span></div>
+	<p class="lead">CUPS, the print system of Linux and macOS, ported to Renku, with a bridge so every Renku app prints through it. No CUPS port had been finished for Haiku or Renku before.</p>
+	<ul>
+		<li>CUPS 2.4.21 with cups-filters, qpdf, Ghostscript's CUPS devices and Gutenprint's CUPS driver (3,578 printer models), as RenkuOSPorts recipes. It starts at boot and has its web page at localhost:631.</li>
+		<li>A CUPS transport for Renku's own print system: in Printers you pick the PostScript driver and a CUPS printer, and any app can print to it.</li>
+		<li>Tested in QEMU on Power Renku 8: PDF, PostScript and text to IPP Everywhere printers; real PCL and ESC/P2 printer output through Gutenprint; StyledEdit and ShowImage printing through the bridge.</li>
+		<li>Still open: CUPS's IPP sending sometimes stalls on a large raw job; mDNS at boot; a USB printer test.</li>
+	</ul>
+	<div class="links">
+		<a href="https://github.com/idumych/RenkuOSPorts/tree/net-print/cups">CUPS recipes (branch)</a>
+		<a href="https://github.com/idumych/renku-cups-transport">CUPS transport</a>
 	</div>
 </section>
 
