@@ -425,16 +425,20 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="cups">
-	<div class="head"><h2>Printing with CUPS</h2><span class="chip pushed">Pushed</span></div>
+	<div class="head"><h2>Printing with CUPS</h2><span class="chip testing">In review</span></div>
 	<p class="lead">CUPS, the print system of Linux and macOS, ported to Renku, with a bridge so every Renku app prints through it. No CUPS port had been finished for Haiku or Renku before.</p>
 	<ul>
 		<li>CUPS 2.4.21 with cups-filters, qpdf, Ghostscript's CUPS devices and Gutenprint's CUPS driver (3,578 printer models), as RenkuOSPorts recipes. It starts at boot and has its web page at localhost:631.</li>
 		<li>A CUPS transport for Renku's own print system: in Printers you pick the PostScript driver and a CUPS printer, and any app can print to it.</li>
 		<li>Tested in QEMU on Power Renku 8: PDF, PostScript and text to IPP Everywhere printers; real PCL and ESC/P2 printer output through Gutenprint; StyledEdit and ShowImage printing through the bridge.</li>
-		<li>Still open: CUPS's IPP sending sometimes stalls on a large raw job; mDNS at boot; a USB printer test.</li>
+		<li>Network printers are found by mDNS: CUPS on one Renku machine found a printer on another and printed to it. That needed two Renku fixes found along the way: IPv4 multicast left by the wrong interface (#1112), and an off-by-one in IPv6 that stalled big transfers over the loopback (#1111).</li>
+		<li>Clean rebuild and a fresh install on a 20 GB VM passed end to end. Not tested yet: a USB printer.</li>
 	</ul>
 	<div class="links">
-		<a href="https://github.com/idumych/RenkuOSPorts/tree/net-print/cups">CUPS recipes (branch)</a>
+		<a href="https://github.com/RenkuOS/RenkuOSPorts/pull/52">RenkuOSPorts#52 (CUPS)</a>
+		<a href="https://github.com/RenkuOS/RenkuOSPorts/pull/53">RenkuOSPorts#53 (mDNS)</a>
+		<a href="https://github.com/RenkuOS/Source/pull/1111">#1111 (IPv6 TCP)</a>
+		<a href="https://github.com/RenkuOS/Source/pull/1112">#1112 (multicast)</a>
 		<a href="https://github.com/idumych/renku-cups-transport">CUPS transport</a>
 	</div>
 </section>
