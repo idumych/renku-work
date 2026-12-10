@@ -95,7 +95,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<div class="wrap">
 		<h1>Renku OS work log</h1>
 		<p>What I'm building for <a href="https://github.com/RenkuOS/Source">Renku OS</a>, an independent fork of Haiku: kernel memory handling, drivers and power management. Each part says where it stands and what testing it has had. "Merged" is in Renku's main branch; "pushed" is on my fork; "local" isn't public yet.</p>
-		<div class="updated">Last updated: <strong id="updated">8 December 2026</strong>. The live section at the bottom updates itself.</div>
+		<div class="updated">Last updated: <strong id="updated">9 December 2026</strong>. The live section at the bottom updates itself.</div>
 		<nav>
 			<a href="#compositor">Compositor</a>
 			<a href="#oom">OOM killer</a>
@@ -261,6 +261,22 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<tr><td>Work the build load got done</td><td>7.83 CPUs</td><td>7.84 CPUs</td></tr>
 	</table>
 	<p class="meta">Idle latency is unchanged, and with the switch off it behaves like before. A variant that also exempted desktop threads from an existing priority rotation made typical latency 20× better but added rare 250 ms stalls, so it was dropped. Not yet tried on real hardware.</p>
+</section>
+
+<section class="project" id="tab-corner">
+	<div class="head"><h2>Window tab corners at large fonts</h2><span class="chip local">Committed locally</span><span class="chip testing">VM-tested</span></div>
+	<p class="lead">With a large bold font the window border is drawn thicker, and a dark notch showed at the bottom corners of the yellow tab, where it meets the frame. The bug is inherited from Haiku.</p>
+	<ul>
+		<li><strong>Cause:</strong> the border grows with the font, so its outer line becomes two or more pixels thick, but the tab only covered the first row of it. The grey line along the bottom of the tab also landed one row too high.</li>
+		<li><strong>Fix:</strong> the tab now covers the whole outer line, and the grey line starts below it. At normal font sizes nothing changes.</li>
+	</ul>
+	<div class="shots">
+		<figure>
+			<img src="assets/tab-corner.png" alt="Before and after: the Appearance window's tab corner magnified 12 times; before, a dark notch and a stray light row show under the tab's right edge; after, the tab meets the frame cleanly" loading="lazy">
+			<figcaption>Bold font 24 pt, the same window in two QEMU VMs, without and with the fix.</figcaption>
+		</figure>
+	</div>
+	<p>How it was tested: two images built from the same tree, without and with the fix, each booted in QEMU with KVM from a 20 GB disk. With the bold font at 24 pt, the before screenshot shows the notch. Comparing the two screenshots pixel by pixel, outside the Deskbar clock, the only differences are rows 91 and 93 under the tab. At 12 pt the fix adds no drawing.</p>
 </section>
 
 <section class="project" id="smp">
