@@ -264,7 +264,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="tab-corner">
-	<div class="head"><h2>Window tab corners at large fonts</h2><span class="chip local">Committed locally</span><span class="chip testing">VM-tested</span></div>
+	<div class="head"><h2>Window tab corners at large fonts</h2><span class="chip pushed">In review (#1139)</span><span class="chip testing">VM-tested</span></div>
 	<p class="lead">With a large bold font the window border is drawn thicker, and a dark notch showed at the bottom corners of the yellow tab, where it meets the frame. The bug is inherited from Haiku.</p>
 	<ul>
 		<li><strong>Cause:</strong> the border grows with the font, so its outer line becomes two or more pixels thick, but the tab only covered the first row of it. The grey line along the bottom of the tab also landed one row too high.</li>
