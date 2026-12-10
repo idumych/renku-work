@@ -270,8 +270,8 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li><strong>Cause:</strong> the border grows with the font, so its outer line becomes two or more pixels thick, but the tab only covered the first row of it. The grey line along the bottom of the tab also landed one row too high.</li>
 		<li><strong>Fix:</strong> the tab now covers the whole outer line, and the grey line starts below it. At normal font sizes nothing changes.</li>
 	</ul>
-	<div class="shots">
-		<figure>
+	<div>
+		<figure class="art">
 			<img src="assets/tab-corner.png" alt="Before and after: the Appearance window's tab corner magnified 12 times; before, a dark notch and a stray light row show under the tab's right edge; after, the tab meets the frame cleanly" loading="lazy">
 			<figcaption>Bold font 24 pt, the same window in two QEMU VMs, without and with the fix.</figcaption>
 		</figure>
