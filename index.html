@@ -442,14 +442,15 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="powersnip">
-	<div class="head"><h2>PowerSnip</h2><span class="chip pushed">Released 0.1.0</span></div>
+	<div class="head"><h2>PowerSnip</h2><span class="chip pushed">Released 0.1.1</span></div>
 	<p class="lead">A native screenshot tool and image editor: capture a region, a window or the whole screen from the Deskbar or the Print Screen key, then save it, copy it, print it, or mark it up. It follows Greenshot's workflow, written from scratch against the BeAPI (clean-room, MIT).</p>
 	<ul>
 		<li>Print Screen works from anywhere through an input_server filter: PrtScr for a region, Alt for the active window, Ctrl for the whole screen, Shift for the last region. The system Screenshot app gets the key back with one setting.</li>
 		<li>Region selection on a frozen screen with an 8&times; magnifier and window snapping; a saved region matches the screen pixel for pixel.</li>
 		<li>After each capture: save, save straight away with a file-name pattern, copy, print, open in another app, or open in the editor.</li>
 		<li>The editor: shapes, arrows, text, speech bubbles, numbered steps, highlights, pixelate and blur, crop and effects, all editable with undo; saved flattened or as an editable <code>.powersnip</code> document.</li>
-		<li>Tested on Renku nightlies in QEMU; not yet on Haiku R1/beta6. Found along the way: <code>BScreen::GetBitmap()</code> includes the pointer even when asked not to on the compositing app_server.</li>
+		<li>0.1.1 adds VitruvianOS (amd64 and arm64 <code>.deb</code>s): the same capture tools and editor, Super+PrtScr for windows, and a clipboard limited to small pictures until a VitruvianOS registrar bug (messages over 40 KB) is fixed.</li>
+		<li>Tested on Renku nightlies and VitruvianOS 0.6.3 in QEMU; not yet on Haiku R1/beta6. Found along the way: <code>BScreen::GetBitmap()</code> includes the pointer even when asked not to on the compositing app_server.</li>
 	</ul>
 	<figure class="wide">
 		<img src="assets/powersnip.png" alt="PowerSnip banner: snip the screen, mark it up, with screenshots of its preferences, Deskbar menu, region selection and the image editor" loading="lazy">
@@ -457,7 +458,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	</figure>
 	<div class="links">
 		<a href="https://github.com/idumych/PowerSnip">Source</a>
-		<a href="https://github.com/idumych/PowerSnip/releases/tag/v0.1.0">Release 0.1.0</a>
+		<a href="https://github.com/idumych/PowerSnip/releases/tag/v0.1.1">Release 0.1.1</a>
 	</div>
 </section>
 
