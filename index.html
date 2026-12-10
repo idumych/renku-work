@@ -265,18 +265,18 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 
 <section class="project" id="tab-corner">
 	<div class="head"><h2>Window tab corners at large fonts</h2><span class="chip pushed">In review (#1139)</span><span class="chip testing">VM-tested</span></div>
-	<p class="lead">With a large bold font the window border is drawn thicker, and a dark notch showed at the bottom corners of the yellow tab, where it meets the frame. The bug is inherited from Haiku.</p>
+	<p class="lead">With a large bold font the window border is drawn thicker, and the bottom corners of the yellow tab showed a dark notch and a small white step where the tab meets the frame, and sliding the tab left stale bits of border behind. The bug is inherited from Haiku.</p>
 	<ul>
-		<li><strong>Cause:</strong> the border grows with the font, so its outer line becomes two or more pixels thick, but the tab only covered the first row of it. The grey line along the bottom of the tab also landed one row too high.</li>
-		<li><strong>Fix:</strong> the tab now covers the whole outer line, and the grey line starts below it. At normal font sizes nothing changes.</li>
+		<li><strong>Causes:</strong> the border grows with the font, so its outer line becomes two or more pixels thick, but the tab only covered its first row. The grey line under the tab stopped 2 px short of each end, letting the frame's white highlight show under the tab's edges. And sliding the tab redrew only one row of border beneath it.</li>
+		<li><strong>Fix:</strong> the tab covers the whole outer line, the grey line runs under its full width, and a sliding tab redraws the full border depth beneath it. At normal size only the 2-pixel white step changes, to grey.</li>
 	</ul>
 	<div>
 		<figure class="art">
 			<img src="assets/tab-corner.png" alt="Before and after: the Appearance window's tab corner magnified 12 times; before, a dark notch and a stray light row show under the tab's right edge; after, the tab meets the frame cleanly" loading="lazy">
-			<figcaption>Bold font 24 pt, the same window in two QEMU VMs, without and with the fix.</figcaption>
+			<figcaption>Bold font 24 pt: the tab's right end, and its left end after sliding the tab, without and with the fix.</figcaption>
 		</figure>
 	</div>
-	<p>How it was tested: two images built from the same tree, without and with the fix, each booted in QEMU with KVM from a 20 GB disk. With the bold font at 24 pt, the before screenshot shows the notch. Comparing the two screenshots pixel by pixel, outside the Deskbar clock, the only differences are rows 91 and 93 under the tab. At 12 pt the fix adds no drawing.</p>
+	<p>How it was tested: images built from the same tree without and with the fix, each booted in QEMU with KVM from a 20 GB disk. At bold 24 pt the before build shows the notch and the step at both tab ends. The fixed build is clean with the tab at the left, slid all the way right and slid back; the slid-back screenshot matches the starting one pixel for pixel. At 12 pt the only change around the tab is the 2-pixel step, now grey.</p>
 </section>
 
 <section class="project" id="smp">
