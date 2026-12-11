@@ -95,8 +95,9 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<div class="wrap">
 		<h1>Renku OS work log</h1>
 		<p>What I'm building for <a href="https://github.com/RenkuOS/Source">Renku OS</a>, an independent fork of Haiku: kernel memory handling, drivers and power management. Each part says where it stands and what testing it has had. "Merged" is in Renku's main branch; "pushed" is on my fork; "local" isn't public yet.</p>
-		<div class="updated">Last updated: <strong id="updated">10 December 2026</strong>. The live section at the bottom updates itself.</div>
+		<div class="updated">Last updated: <strong id="updated">11 December 2026</strong>. The live section at the bottom updates itself.</div>
 		<nav>
+			<a href="#hidpi">HiDPI scale</a>
 			<a href="#compositor">Compositor</a>
 			<a href="#oom">OOM killer</a>
 			<a href="#swap">Swap accounting</a>
@@ -124,6 +125,65 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </header>
 
 <main class="wrap">
+
+<section class="project" id="hidpi">
+	<div class="head"><h2>HiDPI: one scale for the whole desktop</h2><span class="chip local">Local</span><span class="chip testing">VM-tested</span></div>
+	<p class="lead">Renku used to fake high resolution screens by making the system font bigger. Some things grew with it and plenty didn't. Now there is one setting, as on KDE: a <strong>Scale</strong> slider in Appearance, 100% to 300% in 5% steps, applied live. The goal is simple to say and hard to meet: at 200%, every window should look exactly like the 100% window, only twice as sharp. That includes windows that are already open when you move the slider.</p>
+	<figure class="wide">
+		<img src="assets/hidpi-about-compare.png" alt="Two About this system windows side by side: on the left the 100% window enlarged twice, on the right the same window after switching the scale live to 200%; they match" loading="lazy">
+		<figcaption>The test the work is held to. Left: About at 100%, enlarged 2× in an image editor. Right: the same window after moving the slider to 200% while it was open. Apart from font hinting (real 24 pt text instead of stretched 12 pt), they match.</figcaption>
+	</figure>
+
+	<h3>How the scale works</h3>
+	<ul>
+		<li><strong>One number, kept by the window server.</strong> app_server stores the scale next to the system fonts. Fonts are saved at their 100% sizes and handed to apps multiplied by the scale, so changing the scale never loses your font choices. Old font settings are turned into a scale on first start, rounded to 25%.</li>
+		<li><strong>A small API in the Interface Kit:</strong> <code>ui_scale()</code> and <code>set_ui_scale()</code>. Everything else is built on it: control looks, scroll bar widths, icon sizes, replicant drag handles, the mouse cursor and window borders.</li>
+		<li><strong>Live changes.</strong> When the scale changes, every app gets the usual "fonts changed" message, now carrying the ratio between the old and new scale. Apps written before the scale existed need no changes for the basics.</li>
+	</ul>
+
+	<h3>Making open windows look like 100% at a higher DPI</h3>
+	<p>The first version scaled fonts live, but an open window kept its size in pixels, so at 210% text was cut off and layouts were cramped. Five changes in libbe (about 230 lines) close that gap:</p>
+	<ul>
+		<li><strong>Windows keep their size in scaled units.</strong> Each titled window grows or shrinks by the ratio once its views have taken their new sizes, as if it had been opened at the new scale. Size limits an app set in pixels (DeskCalc caps itself at 400 × 400) change with it. A window its app resizes itself is left alone, and fast slider movements are folded into one resize.</li>
+		<li><strong>Layout gaps scale.</strong> Layouts turn "default spacing" into pixels once, when they're built. Now every view multiplies its layout's insets, spacing and fixed spacers by the ratio. One trap: in Haiku's layout kit, a child view's layout is also an item of its parent's layout, so a naive walk scaled nested layouts twice (2.25× at 150%). Each layout is now scaled only by the view that owns it.</li>
+		<li><strong>Scroll bars, sliders and menu fields.</strong> Scroll views place their bars again after a change. The slider's bar, knob and hash marks were fixed pixel sizes; they're now 100% sizes times the scale. Menu fields kept 13 pixels for their arrow; that follows the scale too.</li>
+	</ul>
+	<p>Apps that cached sizes got their own small fixes: <strong>About</strong> (credits, column widths, logo), <strong>Appearance</strong> (the slider follows a scale set elsewhere), <strong>Keymap</strong> (the keyboard picture), <strong>Deskbar</strong> (its width at a new scale), <strong>Pulse</strong> (rebuilds its view) and <strong>alerts</strong> that are open during a change.</p>
+	<figure class="wide">
+		<img src="assets/hidpi-appearance-compare.png" alt="Appearance at 100% enlarged twice next to Appearance switched live to 200%" loading="lazy">
+		<figcaption>Appearance: 100% enlarged 2× (left) and switched live to 200% (right), with the QNX control look from Power Theme.</figcaption>
+	</figure>
+
+	<h3>Bugs found on the way</h3>
+	<ul>
+		<li><strong>A desktop freeze, older than the scale.</strong> A tester's report from real hardware (Intel i9-13950HX at 210%) said the UI stopped responding after moving the slider or changing fonts a lot. In a VM, the kernel debugger showed every window thread waiting for app_server's window lock, while app_server held that lock and waited to post to a window whose message queue was full. The same cycle existed for bold-font changes before any of this work. app_server now collects the windows under the lock and posts after letting go.</li>
+		<li><strong>Power Theme undid the scale.</strong> Applying a theme set its fonts as if the scale were 100%. Theme sizes are now 100% sizes, multiplied by the scale. Window borders take the scale from app_server instead of guessing it from the title font; the QNX theme's borders, scroll bars and arrows, drawn as pixel art, now scale with each pixel drawn a whole number of pixels across so they stay sharp.</li>
+	</ul>
+
+	<h3>How it was tested</h3>
+	<p>All in QEMU/KVM on VMs installed to a 20 GB disk, never in the ISO's own partition, plus the tester's report from real hardware.</p>
+	<table>
+		<tr><th>Test</th><th>How</th><th>Result</th></tr>
+		<tr><td>Reproduce the freeze</td><td>A stress tool of our own that sets the scale or font sizes from code: 80 scale changes 10 ms apart with 7 apps open; then the kernel debugger's backtraces of every window thread</td><td>Froze before the fix (cursor moving, nothing else); the backtraces showed the lock cycle</td></tr>
+		<tr><td>Freeze fix under load</td><td>80 scale changes 10 ms apart; 150 scale and 150 font changes at once from two processes; fast clicks on the slider and font buttons</td><td>Desktop responsive every time</td></tr>
+		<tr><td>"100% at a higher DPI"</td><td>Each app opened at 100% and screenshotted, switched live to 150% and 200%, screenshotted again; the 100% crop enlarged by the same factor and put beside the real one. VM screen at 2560 × 1600 so 200% windows fit</td><td>About, Appearance, DeskCalc and Pulse match; the remaining differences are listed below</td></tr>
+		<tr><td>Live vs fresh</td><td>Appearance switched live to 150%, compared with Appearance opened fresh at 150%</td><td>Identical</td></tr>
+		<tr><td>Round trip</td><td>Window frames recorded at 100%, 80 random scale changes 10 ms apart, back to 100%, frames read again</td><td>Every window back to its size within 1–2 px (Appearance fits its contents)</td></tr>
+		<tr><td>Window sizes</td><td>Frames read with <code>hey</code> before and after: About 640 × 560 → 1281 × 1121 at 200%, DeskCalc 300 → 601, Pulse 300 × 120 → 601 × 241, StyledEdit 481 × 301 → 721 × 451 at 150%</td><td>Scaled by the ratio, ±1 px rounding</td></tr>
+		<tr><td>Power Theme</td><td>Package rebuilt in a VM, QNX theme applied at 210%, the same stress runs repeated</td><td>Borders, scroll bars and arrows scale; no hangs</td></tr>
+		<tr><td>Test images</td><td>Two test ISOs built from the branch, each booted into a fresh VM and smoke-tested with the stress runs</td><td>Both passed</td></tr>
+	</table>
+	<p>Testing also caught a mistake in the method itself: copying a new libbe over the one app_server had loaded crashed app_server (its backtrace made no sense, which gave it away). New libraries now go in under a new name and are renamed into place.</p>
+
+	<h3>Still open</h3>
+	<ul>
+		<li>GLTeapot crashes on font and scale changes, inside Mesa's software renderer, which is a separate package.</li>
+		<li>Amiga-style Power Theme borders are still a fixed size.</li>
+		<li>About's replicant handle isn't drawn after a change, and Appearance ends a little shorter than an exact scale-up. Being fixed now, along with a sweep of the other bundled apps for sizes cached in pixels.</li>
+		<li>Not yet tested on a real high-resolution screen with these latest changes.</li>
+	</ul>
+	<p>The work is on a local branch, to be split into reviewable pull requests; Power Theme's part is on its own branch.</p>
+</section>
 
 <section class="project" id="compositor">
 	<div class="head"><h2>Composited desktop</h2><span class="chip merged">Merged</span><span class="chip pushed">More in review</span></div>
