@@ -149,6 +149,32 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li><strong>Scroll bars, sliders and menu fields.</strong> Scroll views place their bars again after a change. The slider's bar, knob and hash marks were fixed pixel sizes; they're now 100% sizes times the scale. Menu fields kept 13 pixels for their arrow; that follows the scale too.</li>
 	</ul>
 	<p>Apps that cached sizes got their own small fixes: <strong>About</strong> (credits, column widths, logo), <strong>Appearance</strong> (the slider follows a scale set elsewhere), <strong>Keymap</strong> (the keyboard picture), <strong>Deskbar</strong> (its width at a new scale), <strong>Pulse</strong> (rebuilds its view) and <strong>alerts</strong> that are open during a change.</p>
+
+	<h3>A sweep of the bundled apps</h3>
+	<p>Next, every commonly used app and preference panel went through the same check: opened at 100%, switched live to 200%, and compared with its 100% screenshot enlarged 2×. Agents worked in parallel, each on its own copy of the test VM and its own files, sharing one build tree behind a lock. Each fix was checked at 100% → 200% → 100%, and the window had to come back to the pixel.</p>
+	<table>
+		<tr><th>App</th><th>What was wrong at 200%</th><th>Status</th></tr>
+		<tr><td>MediaPlayer</td><td>Menu bar covered, video area black, controls hidden: the window lays itself out by hand from sizes measured once</td><td>Fixed; 304 × 83 → 608 × 160 → 304 × 83</td></tr>
+		<tr><td>Magnify</td><td>The two info lines overlapped</td><td>Fixed</td></tr>
+		<tr><td>Input</td><td>Device list rows overlapped, icons and the mouse picture stayed small</td><td>Fixed; 600 × 398 → 1201 × 730 → 600 × 398</td></tr>
+		<tr><td>Screenshot</td><td>Preview capped at 400 pixels</td><td>Fixed</td></tr>
+		<tr><td>StyledEdit, ShowImage</td><td>Status bar text stayed tiny</td><td>Fixed</td></tr>
+		<tr><td>About</td><td>Replicant handle disappeared: it is also a layout item, kept at its first 8-pixel height</td><td>Fixed</td></tr>
+		<tr><td>Appearance</td><td>Opened at 200% and switched to 100%, it stayed 916 pixels wide instead of about 500. The hidden Colors tab held the width: the colour picker sizes itself once, from its first font</td><td>Fixed; every round trip returns to the exact frame</td></tr>
+		<tr><td>Tracker, ActivityMonitor</td><td>Already right</td><td>—</td></tr>
+		<tr><td>Time</td><td>Window stops at 582 pixels instead of about 926: the date and time fields use fixed pixel widths</td><td>Being fixed</td></tr>
+		<tr><td>Open and Save panels</td><td>Menus overlap, Cancel and Open cut off (every app's panel)</td><td>Being fixed</td></tr>
+		<tr><td>Network, FileTypes, Printers</td><td>Lists keep small text or overlapping rows</td><td>Being fixed in libbe (below)</td></tr>
+		<tr><td>Terminal, StyledEdit documents</td><td>Text stays 12 pt</td><td>Being changed: saved sizes become 100% sizes, shown times the scale; files keep their real sizes</td></tr>
+		<tr><td>Screen, DiskUsage, Deskbar menus</td><td>Small leftovers; menus not checked yet</td><td>Being looked at</td></tr>
+	</table>
+	<p>The sweep also found bugs in libbe itself, each now with an agent on it:</p>
+	<ul>
+		<li><strong>Nested layouts weren't scaled (fixed).</strong> A layout nested inside a view's layout has no owner, and the scaling code skipped it, so groups inside groups kept their old gaps.</li>
+		<li><strong>Font tracking lost.</strong> A view stops following the system font if it sets a font between saving and restoring its drawing state, or reads its font and sets the same one back. Both are common in Haiku code.</li>
+		<li><strong>A regression of mine:</strong> after a change, scroll views stretched their bars back across a status bar an app had put beside them.</li>
+		<li><strong>Stale sizes</strong> in the colour picker, scroll bars, menu fields and views on hidden tabs, and lists that keep their scroll position in pixels.</li>
+	</ul>
 	<figure class="wide">
 		<img src="assets/hidpi-appearance-compare.png" alt="Appearance at 100% enlarged twice next to Appearance switched live to 200%" loading="lazy">
 		<figcaption>Appearance: 100% enlarged 2× (left) and switched live to 200% (right), with the QNX control look from Power Theme.</figcaption>
@@ -179,7 +205,8 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<ul>
 		<li>GLTeapot crashes on font and scale changes, inside Mesa's software renderer, which is a separate package.</li>
 		<li>Amiga-style Power Theme borders are still a fixed size.</li>
-		<li>About's replicant handle isn't drawn after a change, and Appearance ends a little shorter than an exact scale-up. Being fixed now, along with a sweep of the other bundled apps for sizes cached in pixels.</li>
+		<li>Appearance still ends a few pixels off a freshly opened window after a change (3 to 31 pixels at 200%), because the control look rounds spacing up at each size. Round trips are exact.</li>
+		<li>The libbe and app bugs above that are marked as being fixed.</li>
 		<li>Not yet tested on a real high-resolution screen with these latest changes.</li>
 	</ul>
 	<p>The work is on a local branch, to be split into reviewable pull requests; Power Theme's part is on its own branch.</p>
