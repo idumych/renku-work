@@ -127,7 +127,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 <main class="wrap">
 
 <section class="project" id="hidpi">
-	<div class="head"><h2>HiDPI: one scale for the whole desktop</h2><span class="chip local">Local</span><span class="chip testing">VM-tested</span></div>
+	<div class="head"><h2>HiDPI: one scale for the whole desktop</h2><span class="chip pushed">Draft PRs (#1228)</span><span class="chip testing">VM-tested</span></div>
 	<p class="lead">Renku used to fake high resolution screens by making the system font bigger. Some things grew with it and plenty didn't. Now there is one setting, as on KDE: a <strong>Scale</strong> slider in Appearance, 100% to 300% in 5% steps, applied live. The goal is simple to say and hard to meet: at 200%, every window should look exactly like the 100% window, only twice as sharp. That includes windows that are already open when you move the slider.</p>
 	<figure class="wide">
 		<img src="assets/hidpi-about-compare.png" alt="Two About this system windows side by side: on the left the 100% window enlarged twice, on the right the same window after switching the scale live to 200%; they match" loading="lazy">
@@ -200,9 +200,35 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<figcaption>Appearance: 100% enlarged 2× (left) and switched live to 200% (right), with the QNX control look from Power Theme.</figcaption>
 	</figure>
 
+	<h3>Exactly twice the size at 200%</h3>
+	<p>Next, windows opened fresh at 200% had to come out exactly twice their 100% size, not just roughly. Measuring every view in Appearance, Time and Backgrounds at 100% and 200% showed where pixels went missing: rounding in text fields, buttons, check boxes, spinners, menu fields, tabs, sliders and string views, fixed insets in boxes, one-pixel separators, struts that cover one pixel more than they say, and the window tab itself. Each control now works out its size at 100% and scales it so the pixels it covers double exactly. Appearance went from 1039 to 1066 pixels tall at 200%, against 533 at 100%; Time and Backgrounds are exact too, and so is the window tab (25 rows → 50). The default control look then learned to draw its frames at the scale, so lines double along with the sizes.</p>
+	<figure class="wide">
+		<img src="assets/hidpi-appearance-200.png" alt="Appearance and Time opened fresh at 200% in the default theme" loading="lazy">
+		<figcaption>Appearance and Time opened fresh at 200%, stock theme: both exactly twice their 100% height.</figcaption>
+	</figure>
+
+	<h3>Fractional scales: 125%, 150%, 175%</h3>
+	<p>The real target is fractional scaling, where rounding shows most. With 200% exact, testing moved to 125%, 150% and 175% in the stock theme, live and fresh, with round trips back to 100%. Window tabs, their buttons and title baselines now land on the 100% layout scaled at every step (31, 38 and 44 rows for a 25-row tab). The default look draws each frame line its own whole number of pixels, chosen so frames exactly fill their room: 1/1/1 px at 125%, 1/2/1 at 150%, 1/2/2 at 175%, 2/2/2 at 200%, so nothing is blurry and nothing doubles. Windows held at their minimum size now shrink back exactly, list columns and icons follow the scale, and about 25 apps save their window size as a 100% size, so a window quit at one scale reopens right at another. A sweep of the whole desktop at these scales is under way.</p>
+	<figure class="wide">
+		<img src="assets/hidpi-tabs-fractional.png" alt="Window tabs at 100% enlarged to 125, 150 and 175% next to the real scale" loading="lazy">
+		<figcaption>Window tabs: 100% enlarged to 125%, 150% and 175% (left) beside the real scale (right), live and after a fresh boot.</figcaption>
+	</figure>
+	<figure class="wide">
+		<img src="assets/hidpi-look-150.png" alt="Controls in the default look at 100% enlarged 1.5 times next to the real 150%" loading="lazy">
+		<figcaption>The default look's controls: 100% enlarged ×1.5 (left) and real 150% (right).</figcaption>
+	</figure>
+	<figure class="wide">
+		<img src="assets/hidpi-desktop-labels.png" alt="Desktop icon labels at 200% before and after the fix" loading="lazy">
+		<figcaption>Desktop labels at 200%: before (top), names wrapped and cut differently from 100%; after (bottom), the same as at 100%.</figcaption>
+	</figure>
+
 	<h3>Bugs found on the way</h3>
 	<ul>
 		<li><strong>A desktop freeze, older than the scale.</strong> A tester's report from real hardware (Intel i9-13950HX at 210%) said the UI stopped responding after moving the slider or changing fonts a lot. In a VM, the kernel debugger showed every window thread waiting for app_server's window lock, while app_server held that lock and waited to post to a window whose message queue was full. The same cycle existed for bold-font changes before any of this work. app_server now collects the windows under the lock and posts after letting go.</li>
+		<li><strong>Text drawn at the wrong size.</strong> app_server's glyph cache keyed font sizes to one decimal, while FreeType renders at the whole pixel below, so 8.99 and 9.04 points shared an entry and drew at whichever size filled it first. Fractional sizes made it show. Inherited from Haiku.</li>
+		<li><strong>Redoing a paste lost its styles</strong>, and a stale "window moved" notice could overwrite a newer position. Both inherited.</li>
+		<li><strong>Desktop labels drawn over each other</strong> after scale changes: icon positions weren't scaled in mini icon mode, and saved positions were in pixels at whatever scale was current.</li>
+		<li><strong>Nine crash reports that weren't bugs.</strong> Time and Backgrounds "crashed" during testing; every report came from a test build copied over a running program. The backtraces were impossible, and overwriting a running program on purpose reproduced them. The committed builds don't crash.</li>
 		<li><strong>Power Theme undid the scale.</strong> Applying a theme set its fonts as if the scale were 100%. Theme sizes are now 100% sizes, multiplied by the scale. Window borders take the scale from app_server instead of guessing it from the title font; the QNX theme's borders, scroll bars and arrows, drawn as pixel art, now scale with each pixel drawn a whole number of pixels across so they stay sharp.</li>
 	</ul>
 
@@ -222,6 +248,10 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<tr><td>Font sizes</td><td>The system font size printed to seven decimals after hundreds of changes</td><td>Exactly 12.0000000 at 100%</td></tr>
 		<tr><td>Files keep real sizes</td><td>StyledEdit documents saved at 100% and 200%, the styles read back from the file</td><td>18 pt saved as 18.0 every time</td></tr>
 		<tr><td>Library behaviour</td><td>Small test programs for each libbe bug, run against the old and the new library</td><td>Each bug reproduced with the old library and gone with the new one</td></tr>
+		<tr><td>Exact sizes</td><td>A tool that walks every view of a window through scripting and prints its frame; a 100% walk doubled compared with a 200% walk, view by view</td><td>Appearance, Time and Backgrounds exactly 2× tall at 200%</td></tr>
+		<tr><td>Fractional scales</td><td>Stock theme, 125%, 150% and 175%: live changes, fresh opens and fresh boots, round trips back to 100%; labelled comparisons with the 100% shot enlarged by the same factor</td><td>Tabs, frames, columns and window sizes land on the 100% layout scaled; round trips exact</td></tr>
+		<tr><td>Saved window sizes</td><td>Each app opened at 100%, switched to 125% live, quit, reopened at 100%, 200% and 100% again; settings files from the old builds opened too</td><td>Every app came back to its size (DeskCalc 201 → 251 → 201 → 402 → 201)</td></tr>
+		<tr><td>100% unchanged</td><td>For each drawing change, a pixel comparison at 100% against the previous build</td><td>0 differing pixels, apart from deliberate fixes</td></tr>
 		<tr><td>Test images</td><td>Two test ISOs built from the branch, each booted into a fresh VM and smoke-tested with the stress runs</td><td>Both passed</td></tr>
 	</table>
 	<p>Testing also caught a mistake in the method itself: copying a new libbe over the one app_server had loaded crashed app_server (its backtrace made no sense, which gave it away). New libraries now go in under a new name and are renamed into place.</p>
@@ -229,12 +259,13 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<h3>Still open</h3>
 	<ul>
 		<li>GLTeapot crashes on font and scale changes, inside Mesa's software renderer, which is a separate package.</li>
-		<li>Amiga-style Power Theme borders are still a fixed size.</li>
-		<li>Being fixed now: windows opened fresh at 200% are a little shorter than 2× (text fields and checkboxes have a few fixed pixels), About this system doesn't shrink back from 200%, the Desktop's icon labels were once seen drawn over each other after changes, and a scroll bar that doesn't move when the control look changes.</li>
+		<li>Being fixed now: scroll bars and scroll view frames that can't yet draw a scaled border, a status bar a few pixels short at 150%, windows that move down by the title bar's growth after a round trip, and a sweep of the whole desktop at fractional scales.</li>
+		<li>Text measured at a larger size is a little wider than twice its 100% width, so windows sized by their text come out a few pixels wider than an exact scale-up. That's how fonts render, not something to fix.</li>
+		<li>Power Theme's own scaling is set aside for now; its work so far is in draft PR idumych/power-theme#2.</li>
 		<li>Menu bars built with a fixed frame inside a layout keep a window from shrinking; those apps are fixed one by one, as Keymap was.</li>
 		<li>Not yet tested on a real high-resolution screen with these latest changes.</li>
 	</ul>
-	<p>The work is on a local branch, to be split into reviewable pull requests; Power Theme's part is on its own branch.</p>
+	<p>The work is up as draft pull requests so others can see it before review: a tracking PR, <a href="https://github.com/RenkuOS/Source/pull/1228">#1228</a>, five standalone fixes for older bugs (#1229–#1233), and the scale itself as fourteen stacked parts, #1235–#1248, each under the 1000-line cap and building on its own. Open PRs were checked before each one; where another PR changes the same code (#1126 for view state, a set of Tracker refactors), the description says how they fit together. New fixes are folded into the right part as they land.</p>
 </section>
 
 <section class="project" id="compositor">
