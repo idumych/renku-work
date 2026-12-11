@@ -161,20 +161,40 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<tr><td>StyledEdit, ShowImage</td><td>Status bar text stayed tiny</td><td>Fixed</td></tr>
 		<tr><td>About</td><td>Replicant handle disappeared: it is also a layout item, kept at its first 8-pixel height</td><td>Fixed</td></tr>
 		<tr><td>Appearance</td><td>Opened at 200% and switched to 100%, it stayed 916 pixels wide instead of about 500. The hidden Colors tab held the width: the colour picker sizes itself once, from its first font</td><td>Fixed; every round trip returns to the exact frame</td></tr>
-		<tr><td>Tracker, ActivityMonitor</td><td>Already right</td><td>—</td></tr>
-		<tr><td>Time</td><td>Window stops at 582 pixels instead of about 926: the date and time fields use fixed pixel widths</td><td>Being fixed</td></tr>
-		<tr><td>Open and Save panels</td><td>Menus overlap, Cancel and Open cut off (every app's panel)</td><td>Being fixed</td></tr>
-		<tr><td>Network, FileTypes, Printers</td><td>Lists keep small text or overlapping rows</td><td>Being fixed in libbe (below)</td></tr>
-		<tr><td>Terminal, StyledEdit documents</td><td>Text stays 12 pt</td><td>Being changed: saved sizes become 100% sizes, shown times the scale; files keep their real sizes</td></tr>
-		<tr><td>Screen, DiskUsage, Deskbar menus</td><td>Small leftovers; menus not checked yet</td><td>Being looked at</td></tr>
+		<tr><td>ActivityMonitor</td><td>Already right</td><td>—</td></tr>
+		<tr><td>Time</td><td>Window stopped at 582 pixels instead of about 900: the date and time fields used fixed pixel widths, and the calendar measured its minimum from whichever day names fitted</td><td>Fixed; 450 × 347 → 903 × 695 → 450 × 347, calendar and clock 404 px each live and fresh</td></tr>
+		<tr><td>Open and Save panels</td><td>Menus overlapped, Cancel and Open cut off; a panel reopened at 200% came back at its 100% size</td><td>Fixed; every control returns to the same place</td></tr>
+		<tr><td>Tracker windows</td><td>Gaps between list columns doubled live but stayed 16 px fresh; the menu bar's folder icon kept its first size</td><td>Fixed; live and fresh 200% windows line up exactly</td></tr>
+		<tr><td>Network, FileTypes, Printers</td><td>Lists kept small text or overlapping rows; Network's list had a pixel width</td><td>Fixed (in libbe and Network)</td></tr>
+		<tr><td>Keymap</td><td>The window could grow but never shrink (its menu bar reported the window's width as its minimum), and the selected item scrolled away</td><td>Fixed; the selection stays in view through 160 fast changes</td></tr>
+		<tr><td>Terminal</td><td>Text stayed 12 pt</td><td>Saved sizes are now 100% sizes, shown times the scale; 25 × 80 stays 25 × 80 and the window returns exactly</td></tr>
+		<tr><td>StyledEdit documents</td><td>Text stayed 12 pt</td><td>Shown times the scale; files, the clipboard and drags keep the real sizes (18 pt saved at 200% is 18.0 in the file); undo and redo stay right across a change</td></tr>
+		<tr><td>Screen, DiskUsage, Backgrounds</td><td>Monitor pictures and a tab icon kept their size; a label was cut off</td><td>Fixed; Screen 480 × 362 → 961 × 725 → 480 × 362</td></tr>
+		<tr><td>Deskbar</td><td>Menus kept 100% margins; the calendar pop-up ran off the screen and never shrank back</td><td>Fixed; a live 200% menu matches a fresh one pixel for pixel</td></tr>
 	</table>
-	<p>The sweep also found bugs in libbe itself, each now with an agent on it:</p>
+	<p>The sweep also found bugs in libbe itself. Every bug an agent reported was handed straight to a new agent, so the list kept shrinking instead of growing. Fixed so far:</p>
 	<ul>
-		<li><strong>Nested layouts weren't scaled (fixed).</strong> A layout nested inside a view's layout has no owner, and the scaling code skipped it, so groups inside groups kept their old gaps.</li>
-		<li><strong>Font tracking lost.</strong> A view stops following the system font if it sets a font between saving and restoring its drawing state, or reads its font and sets the same one back. Both are common in Haiku code.</li>
-		<li><strong>A regression of mine:</strong> after a change, scroll views stretched their bars back across a status bar an app had put beside them.</li>
-		<li><strong>Stale sizes</strong> in the colour picker, scroll bars, menu fields and views on hidden tabs, and lists that keep their scroll position in pixels.</li>
+		<li><strong>Nested layouts weren't scaled.</strong> A layout nested inside a view's layout has no owner, and the scaling code skipped it, so groups inside groups kept their old gaps.</li>
+		<li><strong>Live windows a few pixels smaller than fresh ones.</strong> The control look rounds spacing up at each scale, so multiplying the old spacing was slightly off. Spacing that came from a standard constant now becomes that constant at the new scale; Appearance now ends exactly where a fresh window does.</li>
+		<li><strong>Font tracking lost.</strong> A view stopped following the system font if it set a font between saving and restoring its drawing state, or read its font and set a copy back. Both are common in Haiku code.</li>
+		<li><strong>Windows laid out twice.</strong> A window was laid out at its old size before shrinking, which made lists scroll away; it now resizes first and lays out once. Windows also come back to the exact place they started.</li>
+		<li><strong>Lists drifting.</strong> Each change lost up to half a pixel of scroll position. Lists now anchor to the top item.</li>
+		<li><strong>Stale sizes</strong> in the colour picker, scroll bars, menus, menu bars, menu fields, sliders, text fields without a layout, tab views and views on hidden tabs.</li>
+		<li><strong>Font sizes drifting in app_server.</strong> Each change multiplied the last scaled size, so after a while 12 pt became 12.0000057. Sizes are now always worked out from the saved 100% size.</li>
+		<li><strong>A regression of mine,</strong> where scroll views stretched their bars back over a status bar beside them, and an older bug where redoing a paste lost its styles.</li>
 	</ul>
+	<figure class="wide">
+		<img src="assets/hidpi-keymap-compare.png" alt="Keymap at 100% enlarged twice above Keymap switched live to 200%, default theme" loading="lazy">
+		<figcaption>Keymap in the default theme: 100% enlarged 2× (top) and switched live to 200% (bottom).</figcaption>
+	</figure>
+	<figure class="wide">
+		<img src="assets/hidpi-time-compare.png" alt="Time preferences: 100% enlarged twice, the fixed build switched to 200%, and the old build" loading="lazy">
+		<figcaption>Time in the default theme: 100% enlarged 2×, the fixed build switched live to 200%, and the old build with its too-wide calendar.</figcaption>
+	</figure>
+	<figure class="wide">
+		<img src="assets/hidpi-menu-compare.png" alt="Deskbar menu at 100% enlarged twice next to the menu after a live switch to 200%" loading="lazy">
+		<figcaption>The Deskbar menu: 100% enlarged 2× (left) and after a live switch to 200% (right).</figcaption>
+	</figure>
 	<figure class="wide">
 		<img src="assets/hidpi-appearance-compare.png" alt="Appearance at 100% enlarged twice next to Appearance switched live to 200%" loading="lazy">
 		<figcaption>Appearance: 100% enlarged 2× (left) and switched live to 200% (right), with the QNX control look from Power Theme.</figcaption>
@@ -197,6 +217,11 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<tr><td>Round trip</td><td>Window frames recorded at 100%, 80 random scale changes 10 ms apart, back to 100%, frames read again</td><td>Every window back to its size within 1–2 px (Appearance fits its contents)</td></tr>
 		<tr><td>Window sizes</td><td>Frames read with <code>hey</code> before and after: About 640 × 560 → 1281 × 1121 at 200%, DeskCalc 300 → 601, Pulse 300 × 120 → 601 × 241, StyledEdit 481 × 301 → 721 × 451 at 150%</td><td>Scaled by the ratio, ±1 px rounding</td></tr>
 		<tr><td>Power Theme</td><td>Package rebuilt in a VM, QNX theme applied at 210%, the same stress runs repeated</td><td>Borders, scroll bars and arrows scale; no hangs</td></tr>
+		<tr><td>Both themes</td><td>Every fix since the sweep checked in the stock Haiku look and with Power Theme's QNX look, switched in the VM</td><td>Same results in both, apart from a couple of pixels where the title tab differs</td></tr>
+		<tr><td>Fast changes</td><td>160 scale changes 10 ms apart, then back to 100%; a pixel comparison of Keymap's list before and after</td><td>Not one pixel different</td></tr>
+		<tr><td>Font sizes</td><td>The system font size printed to seven decimals after hundreds of changes</td><td>Exactly 12.0000000 at 100%</td></tr>
+		<tr><td>Files keep real sizes</td><td>StyledEdit documents saved at 100% and 200%, the styles read back from the file</td><td>18 pt saved as 18.0 every time</td></tr>
+		<tr><td>Library behaviour</td><td>Small test programs for each libbe bug, run against the old and the new library</td><td>Each bug reproduced with the old library and gone with the new one</td></tr>
 		<tr><td>Test images</td><td>Two test ISOs built from the branch, each booted into a fresh VM and smoke-tested with the stress runs</td><td>Both passed</td></tr>
 	</table>
 	<p>Testing also caught a mistake in the method itself: copying a new libbe over the one app_server had loaded crashed app_server (its backtrace made no sense, which gave it away). New libraries now go in under a new name and are renamed into place.</p>
@@ -205,8 +230,8 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<ul>
 		<li>GLTeapot crashes on font and scale changes, inside Mesa's software renderer, which is a separate package.</li>
 		<li>Amiga-style Power Theme borders are still a fixed size.</li>
-		<li>Appearance still ends a few pixels off a freshly opened window after a change (3 to 31 pixels at 200%), because the control look rounds spacing up at each size. Round trips are exact.</li>
-		<li>The libbe and app bugs above that are marked as being fixed.</li>
+		<li>Being fixed now: windows opened fresh at 200% are a little shorter than 2× (text fields and checkboxes have a few fixed pixels), About this system doesn't shrink back from 200%, the Desktop's icon labels were once seen drawn over each other after changes, and a scroll bar that doesn't move when the control look changes.</li>
+		<li>Menu bars built with a fixed frame inside a layout keep a window from shrinking; those apps are fixed one by one, as Keymap was.</li>
 		<li>Not yet tested on a real high-resolution screen with these latest changes.</li>
 	</ul>
 	<p>The work is on a local branch, to be split into reviewable pull requests; Power Theme's part is on its own branch.</p>
