@@ -194,7 +194,12 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li><strong>MediaPlayer</strong>'s button symbols were forced to an odd height at the current scale (19 px at 200% instead of 18), making the window 14 px too wide. Now 457 px at 150% (456 expected).</li>
 		<li><strong>DriveSetup</strong> partition icons and the list's expand box stayed 100% size; both scale now. An old bug where a rebuilt disk map lost the selected disk's frame is fixed in its own PR (#1253).</li>
 		<li><strong>Menus with separators, Screen, ShowImage, FileTypes, Locale and Media</strong>: separators keep their 100% height scaled; Screen opens fresh at the size a live change gives; Locale's window no longer stays narrow after a live change; Media saves its window size at 100% and scales its list icons.</li>
+		<li><strong>The rest of the preference apps and their secondary windows</strong> were swept the same way, by three agents on their own VMs. Fixed: Notifications (and its notification width, now stored at 100%), Printers, E-mail, CharacterMap (including its scroll position), Keymap's Modifier keys window, FileTypes' Application types window, Media's gain sliders, and Backgrounds' image picker, whose preview strip used to vanish on a live change and which grew the shared file panel 70 px at every launch.</li>
+		<li><strong>Windows at their minimum size</strong> now land on their new minimum after a live change, exactly where a freshly opened window does, instead of the old size times the ratio. Windows the user enlarged still scale by the ratio.</li>
+		<li><strong>Sliders that show a value</strong> kept their 100% text width after a live change; fixed for every app.</li>
+		<li><strong>An old text view bug</strong>: text views ignored their own margins when asked how tall they need to be, so E-mail's how-to text was cut off even at 100%. Fixed in its own PR (#1255).</li>
 	</ul>
+	<p>The work now stands as sixteen stacked draft PRs (#1235–#1248, #1252, #1256), tracked in #1228, plus standalone fixes for older bugs found along the way (#1229–#1233, #1253, #1255).</p>
 	<p>Left on purpose: sizes a pixel or two off here and there from each widget's own rounding, and Keymap's smallest key labels, which the font engine rounds to whole-pixel advances.</p>
 	<figure class="wide">
 		<img src="assets/hidpi-keymap-compare.png" alt="Keymap at 100% enlarged twice above Keymap switched live to 200%, default theme" loading="lazy">
