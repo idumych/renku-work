@@ -202,7 +202,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<p>The work now stands as sixteen stacked draft PRs (#1235–#1248, #1252, #1256), tracked in #1228, plus standalone fixes for older bugs found along the way (#1229–#1233, #1253, #1255).</p>
 	<h3>Where it stands (12 December)</h3>
 	<ul>
-		<li><strong>Not ready to merge yet.</strong> All PRs are drafts awaiting review. CI builds and boots x86_64 and arm64; the 32-bit <code>x86_gcc2h</code> check fails on GCC 2.95, but gcc2 builds are being dropped, so that check is not being chased.</li>
+		<li><strong>Not ready to merge yet.</strong> All PRs are drafts awaiting review. CI builds and boots x86_64 and arm64. The 32-bit <code>x86_gcc2h</code> build fails: there app_server, libbe and the apps are compiled with GCC 2.95, which doesn't understand the newer C++ some of the HiDPI code uses (seven files). Under the current rules that is still a merge blocker. It is being set aside on purpose for now, because gcc2 builds are expected to be dropped within days; if they aren't, these seven files get fixed before anything merges.</li>
 		<li>Four of the standalone fixes (#1230–#1233) and both new ones (#1253, #1255) already pass every check.</li>
 		<li>The size check counts each stacked part together with the parts below it, because they all target main. Each part will measure its own size as the ones before it merge; part 5 (#1239) is over the cap on its own and carries a splitting plan.</li>
 		<li><strong>Power Theme next:</strong> its HiDPI branch (draft idumych/power-theme#2) gets a theme-by-theme check at 100/150/175/200%, live and fresh, before it ships.</li>
