@@ -295,7 +295,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 </section>
 
 <section class="project" id="hidpi-themes">
-	<div class="head"><h2>HiDPI in Power Theme</h2><span class="chip local">Draft (power-theme#2)</span><span class="chip testing">VM-tested</span></div>
+	<div class="head"><h2>HiDPI in Power Theme</h2><span class="chip pushed">Draft (power-theme#2)</span><span class="chip testing">VM-tested</span></div>
 	<p class="lead">Renku's new scale slider makes the system's own windows look like 100% at a higher DPI. Power Theme replaces exactly the parts that draw a window: the window border (an app_server add-on) and the controls (a control look), plus fonts and colours. Every theme had to learn the scale too, or a 200% desktop would get 100% title bars, hairline frames and tiny buttons. The bar is the same as for the system: at any scale a themed window looks like its 100% picture enlarged, a window that followed a live change matches one opened fresh, and nothing at all changes at 100%.</p>
 	<figure class="wide">
 		<img src="assets/hidpi-powertheme-expose.png" alt="Expose title bar at 200%: before the change the buttons stay small, after they match the 100% bar enlarged" loading="lazy">
@@ -332,9 +332,11 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 
 	<h3>Where it stands (12 December)</h3>
 	<ul>
-		<li><strong>Done and merged</strong> into Power Theme's HiDPI branch: Reactionary ME and ME Dark, Dano, the four Flat themes, QNX, Amiga, AmigaOS 3, the three Expose themes and the eight Tidy themes; Haiku and Haiku Dark needed nothing.</li>
-		<li><strong>In progress:</strong> Leopard (and its dock), NeXT, Platinum, System 7, the seven Gershwix themes and Smoke; Gonx's window border, which still draws 1-pixel lines at 200%; Renku and Renku Light, whose border comes from Smoke.</li>
-		<li>Then a review of the whole branch, and it ships in the next Power Theme and Power Renku release.</li>
+		<li><strong>Every theme is done</strong> and merged into Power Theme's HiDPI branch (draft idumych/power-theme#2): Reactionary ME and ME Dark, Dano, Gonx, the four Flat themes, Leopard and Leopard Graphite with the Leopard menu bar and dock, NeXT, Platinum, System 7, the seven Gershwix themes, Smoke, QNX, Amiga, AmigaOS 3, the three Expose themes, the eight Tidy themes, and Renku and Renku Light; Haiku and Haiku Dark needed nothing.</li>
+		<li><strong>Tidy's scroll bars got a refresh</strong> on the way: solid arrows, a rounded thumb that matches in both directions, and one even track.</li>
+		<li><strong>Stress-tested:</strong> 414 theme changes while the scale changed every 50 ms, and the Leopard shell switched on and off 66 times under the same load, without a crash.</li>
+		<li><strong>Left on purpose:</strong> Reactionary's title button symbols stay 1× at 150% (2× doesn't fit the button); a 1-pixel column by the resize corner in System 7 and Gershwix that was never drawn even at 100%.</li>
+		<li>Next: it ships in the next Power Theme and Power Renku release.</li>
 	</ul>
 </section>
 
