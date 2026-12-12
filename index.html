@@ -95,7 +95,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<div class="wrap">
 		<h1>Renku OS work log</h1>
 		<p>What I'm building for <a href="https://github.com/RenkuOS/Source">Renku OS</a>, an independent fork of Haiku: kernel memory handling, drivers and power management. Each part says where it stands and what testing it has had. "Merged" is in Renku's main branch; "pushed" is on my fork; "local" isn't public yet.</p>
-		<div class="updated">Last updated: <strong id="updated">11 December 2026</strong>. The live section at the bottom updates itself.</div>
+		<div class="updated">Last updated: <strong id="updated">12 December 2026</strong>. The live section at the bottom updates itself.</div>
 		<nav>
 			<a href="#hidpi">HiDPI scale</a>
 			<a href="#compositor">Compositor</a>
@@ -183,6 +183,19 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li><strong>Font sizes drifting in app_server.</strong> Each change multiplied the last scaled size, so after a while 12 pt became 12.0000057. Sizes are now always worked out from the saved 100% size.</li>
 		<li><strong>A regression of mine,</strong> where scroll views stretched their bars back over a status bar beside them, and an older bug where redoing a paste lost its styles.</li>
 	</ul>
+
+	<h3>Fractional scales, round trips and fast changes (12 December)</h3>
+	<p>A second pass held every fix to stricter tests: 125, 150 and 175% as well as 200%; a window opened fresh at a scale against one that followed a live change; a chain of changes back to 100% (it must return to the same pixels); and 30 random changes 20 ms apart. Three agents worked in parallel, each with its own VM and worktree.</p>
+	<ul>
+		<li><strong>Tracker list columns</strong> now come back pixel-identical after 100 → 150 → 125 → 200 → 175 → 100%; the Name column used to return a pixel wider. Column headers use the 100% font size scaled.</li>
+		<li><strong>Terminal</strong> grew or shrank by whole columns after fast changes (an 80 × 25 window ended 587 to 725 px wide instead of 579). Cause: it took the old scale from the global scale, which can already be a later change's. Ten such runs now all end at 579 × 452.</li>
+		<li><strong>The scale change message now carries the old and new scale</strong>, so code no longer has to guess them from global state that may be ahead. List views use it for their row heights.</li>
+		<li><strong>Stale focus lines</strong> at 125–200%: text fields redrew only the 1-pixel ring next to the text, but the focus frame had moved outward with the scale. Tab focus marks now scale too. Focus cycles come back pixel-identical at 100–200%.</li>
+		<li><strong>MediaPlayer</strong>'s button symbols were forced to an odd height at the current scale (19 px at 200% instead of 18), making the window 14 px too wide. Now 457 px at 150% (456 expected).</li>
+		<li><strong>DriveSetup</strong> partition icons and the list's expand box stayed 100% size; both scale now. An old bug where a rebuilt disk map lost the selected disk's frame is fixed in its own PR (#1253).</li>
+		<li><strong>Menus with separators, Screen, ShowImage, FileTypes, Locale and Media</strong>: separators keep their 100% height scaled; Screen opens fresh at the size a live change gives; Locale's window no longer stays narrow after a live change; Media saves its window size at 100% and scales its list icons.</li>
+	</ul>
+	<p>Left on purpose: sizes a pixel or two off here and there from each widget's own rounding, and Keymap's smallest key labels, which the font engine rounds to whole-pixel advances.</p>
 	<figure class="wide">
 		<img src="assets/hidpi-keymap-compare.png" alt="Keymap at 100% enlarged twice above Keymap switched live to 200%, default theme" loading="lazy">
 		<figcaption>Keymap in the default theme: 100% enlarged 2× (top) and switched live to 200% (bottom).</figcaption>
