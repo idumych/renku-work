@@ -327,7 +327,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 	<ul>
 		<li><strong>Built on the PC, not in the VM.</strong> Power Theme normally compiles its borders and looks on the target system. To test against the HiDPI build without touching the test machines' compiler, they are cross-built with the same GCC 13 that builds Renku, against headers and libraries unpacked from the HiDPI build's own packages. Even Haiku's resource compiler runs on the PC now; a full build takes about 8 seconds.</li>
 		<li><strong>One theme at a time, every scale.</strong> Each theme was applied in a QEMU VM at 2560 × 1600 and photographed at 100, 125, 150, 175 and 200%, live and opened fresh, compared with its 100% picture enlarged, and taken back to 100%, where it had to match the first picture pixel for pixel. 100% was compared with the previous build for every theme: unchanged.</li>
-		<li>Three agents worked in parallel, each with its own VM and its own themes; every change was reviewed before merging.</li>
+		<li>Three agents worked in parallel, each with its own VM and its own themes. Their shared-code changes were reviewed and some of their results re-checked before merging.</li>
 	</ul>
 
 	<h3>Where it stands (12 December)</h3>
