@@ -98,6 +98,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<div class="updated">Last updated: <strong id="updated">12 December 2026</strong>. The live section at the bottom updates itself.</div>
 		<nav>
 			<a href="#hidpi">HiDPI scale</a>
+			<a href="#hidpi-themes">HiDPI in Power Theme</a>
 			<a href="#compositor">Compositor</a>
 			<a href="#oom">OOM killer</a>
 			<a href="#swap">Swap accounting</a>
@@ -291,6 +292,50 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 		<li>Not yet tested on a real high-resolution screen with these latest changes.</li>
 	</ul>
 	<p>The work is up as draft pull requests so others can see it before review: a tracking PR, <a href="https://github.com/RenkuOS/Source/pull/1228">#1228</a>, five standalone fixes for older bugs (#1229–#1233), and the scale itself as fourteen stacked parts, #1235–#1248, each under the 1000-line cap and building on its own. Open PRs were checked before each one; where another PR changes the same code (#1126 for view state, a set of Tracker refactors), the description says how they fit together. New fixes are folded into the right part as they land.</p>
+</section>
+
+<section class="project" id="hidpi-themes">
+	<div class="head"><h2>HiDPI in Power Theme</h2><span class="chip local">Draft (power-theme#2)</span><span class="chip testing">VM-tested</span></div>
+	<p class="lead">Renku's new scale slider makes the system's own windows look like 100% at a higher DPI. Power Theme replaces exactly the parts that draw a window: the window border (an app_server add-on) and the controls (a control look), plus fonts and colours. Every theme had to learn the scale too, or a 200% desktop would get 100% title bars, hairline frames and tiny buttons. The bar is the same as for the system: at any scale a themed window looks like its 100% picture enlarged, a window that followed a live change matches one opened fresh, and nothing at all changes at 100%.</p>
+	<figure class="wide">
+		<img src="assets/hidpi-powertheme-expose.png" alt="Expose title bar at 200%: before the change the buttons stay small, after they match the 100% bar enlarged" loading="lazy">
+		<figcaption>Expose at 200%. Right: before, the title bar grew but its buttons stayed 22 pixels. Left, top to bottom: the 100% bar enlarged 2×, the bar after a live change to 200%, and one opened fresh at 200%.</figcaption>
+	</figure>
+
+	<h3>What had to change</h3>
+	<ul>
+		<li><strong>Fonts are 100% sizes.</strong> A theme's font sizes are now stored as 100% sizes, shown times the scale and saved divided by it, so applying or reverting a theme no longer undoes the scale.</li>
+		<li><strong>Window borders take the scale from app_server</strong> instead of guessing it from the title font. The pixel-art borders (QNX, Amiga, AmigaOS 3, Expose Air Dark) draw each pixel of their art as a whole block: 2×2 at 200%, never a mix of 1- and 2-pixel blocks. Bitmap buttons (Expose) are drawn at their size times the scale.</li>
+		<li><strong>Frame lines as Renku draws them.</strong> A frame that is n pixels at 100% gets exactly the floor(n × scale) pixels the system leaves for it, so at 150% its lines are 1, 2, 1, 2 pixels wide instead of overrunning by one. A small shared helper does this for every look.</li>
+		<li><strong>Each look, control by control:</strong> buttons and the default-button ring, check boxes and radios, text fields, menu fields and pop-up arrows, sliders, scroll bars, tabs, group boxes, menus, status bars and focus marks, across the looks of 30-odd themes. Some highlights:
+			<ul>
+				<li>The Flat look had no scaling at all; its window border left a 5-pixel unpainted band and a hole at the resize corner at 200%.</li>
+				<li>Reactionary's title bar was 32 pixels at 200% instead of the 100% height doubled (36).</li>
+				<li>Dano's and Gonx's buttons came out 54 pixels high at 200% instead of 50: a one-pixel allowance that didn't scale.</li>
+				<li>Tidy's scroll bar arrow fell back to a tiny triangle at 200%, and its menu bar height drifted after a live change, because margins set from code stop following the font.</li>
+				<li>Every look that redraws menu fields assumed the old fixed 2-pixel margin, so at 200% the field's frame was drawn twice, 2 pixels apart.</li>
+			</ul>
+		</li>
+		<li><strong>Bugs found along the way:</strong> AmigaOS 3 never drew its resize corner and cut a 21 × 21 hole in windows; QNX and Expose had an off-by-one that showed the desktop at 125% and left a stale line after going back to 100%.</li>
+	</ul>
+	<figure class="wide">
+		<img src="assets/hidpi-powertheme-tidy.png" alt="Tidy theme controls window: 100% enlarged 2 times, after a live change to 200%, and opened fresh at 200%; all three match" loading="lazy">
+		<figcaption>Tidy: the 100% window enlarged 2×, after a live change to 200%, and opened fresh at 200%.</figcaption>
+	</figure>
+
+	<h3>How it was built and tested</h3>
+	<ul>
+		<li><strong>Built on the PC, not in the VM.</strong> Power Theme normally compiles its borders and looks on the target system. To test against the HiDPI build without touching the test machines' compiler, they are cross-built with the same GCC 13 that builds Renku, against headers and libraries unpacked from the HiDPI build's own packages. Even Haiku's resource compiler runs on the PC now; a full build takes about 8 seconds.</li>
+		<li><strong>One theme at a time, every scale.</strong> Each theme was applied in a QEMU VM at 2560 × 1600 and photographed at 100, 125, 150, 175 and 200%, live and opened fresh, compared with its 100% picture enlarged, and taken back to 100%, where it had to match the first picture pixel for pixel. 100% was compared with the previous build for every theme: unchanged.</li>
+		<li>Three agents worked in parallel, each with its own VM and its own themes; every change was reviewed before merging.</li>
+	</ul>
+
+	<h3>Where it stands (12 December)</h3>
+	<ul>
+		<li><strong>Done and merged</strong> into Power Theme's HiDPI branch: Reactionary ME and ME Dark, Dano, the four Flat themes, QNX, Amiga, AmigaOS 3, the three Expose themes and the eight Tidy themes; Haiku and Haiku Dark needed nothing.</li>
+		<li><strong>In progress:</strong> Leopard (and its dock), NeXT, Platinum, System 7, the seven Gershwix themes and Smoke; Gonx's window border, which still draws 1-pixel lines at 200%; Renku and Renku Light, whose border comes from Smoke.</li>
+		<li>Then a review of the whole branch, and it ships in the next Power Theme and Power Renku release.</li>
+	</ul>
 </section>
 
 <section class="project" id="compositor">
