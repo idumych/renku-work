@@ -800,7 +800,7 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 <section class="project" id="allprs">
 	<div class="head"><h2>All my Renku pull requests</h2></div>
 <!-- PRS:BEGIN -->
-<p>All 191 of my pull requests to <a href="https://github.com/RenkuOS/Source">RenkuOS/Source</a>: 149 merged, 33 open. Updated 22 December 2026.</p>
+<p>All 200 of my pull requests to <a href="https://github.com/RenkuOS/Source">RenkuOS/Source</a>: 155 merged, 36 open. Updated 23 December 2026.</p>
 <details><summary><strong>Window server, compositor and desktop</strong> <span class="meta">75 PRs, 69 merged</span></summary><ul class="prlist">
 <li><a href="https://github.com/RenkuOS/Source/pull/1255">#1255 Interface kit: take a text view&#x27;s default insets into height-for-width</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-17</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/1233">#1233 Interface kit: use only the newest window move notice</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-17</span></li>
@@ -944,7 +944,12 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 <li><a href="https://github.com/RenkuOS/Source/pull/234">#234 pch_i2c: skip ACPI children without I2C resources</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-30</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/198">#198 i2c_elan: native Elan I2C protocol, for Chromebook touchpads</a> <span class="chip merged">Merged</span> <span class="meta">2026-10-27</span></li>
 </ul></details>
-<details><summary><strong>Packages and build</strong> <span class="meta">12 PRs, 9 merged</span></summary><ul class="prlist">
+<details><summary><strong>Packages and build</strong> <span class="meta">17 PRs, 9 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/1829">#1829 package_daemon: survive a cut-short commit, run queued post-install scripts</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1824">#1824 libpackage: clean up failed transactions, refuse unchecked packages, keep renamed packages explicit</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1823">#1823 pkgman: prompts without a terminal, -y options, add-repo and cleanup errors</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1821">#1821 package kit: fix != dependencies, revision compare/parse, refresh and cache lookup</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1820">#1820 pkgman downloads: refuse https downgrades, stop endless retries, fix resume and redirects</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-22</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/1175">#1175 pkgman: flush each job&#x27;s title as it starts</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-11</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/1100">#1100 libpackage: never uninstall the system package or the boot loader</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-09</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/647">#647 package_daemon: answer early location info requests after the scan</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-26</span></li>
@@ -958,14 +963,18 @@ footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; border-top:
 <li><a href="https://github.com/RenkuOS/Source/pull/241">#241 libpackage: remove dependencies nobody needs on uninstall</a> <span class="chip merged">Merged</span> <span class="meta">2026-11-03</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/240">#240 libpackage, pkgman: remove dependencies nobody needs on uninstall</a> <span class="chip closed">Closed</span> <span class="meta">2026-10-30</span></li>
 </ul></details>
-<details><summary><strong>Other</strong> <span class="meta">48 PRs, 21 merged</span></summary><ul class="prlist">
-<li><a href="https://github.com/RenkuOS/Source/pull/1725">#1725 ipv4: loop multicast back on the interface it is sent on</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
-<li><a href="https://github.com/RenkuOS/Source/pull/1724">#1724 ipv6: reach on-link neighbours instead of sending everything to the default router</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
-<li><a href="https://github.com/RenkuOS/Source/pull/1723">#1723 ipv6: make IPV6_MULTICAST_IF take an interface index and send through it</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
-<li><a href="https://github.com/RenkuOS/Source/pull/1722">#1722 icmp6: map unreachable codes 5 and 6, and fix the multicast check for errors</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
+<details><summary><strong>Other</strong> <span class="meta">52 PRs, 27 merged</span></summary><ul class="prlist">
+<li><a href="https://github.com/RenkuOS/Source/pull/1830">#1830 package, app: harden V1 data reading and repository info unflattening</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-23</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1822">#1822 package: harden the hpkg readers against malformed files</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1815">#1815 libnetservices: fall back to IPv4 when the IPv6 connect fails</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1814">#1814 AboutSystem: RenkuOS copyright as 2026-present</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1725">#1725 ipv4: loop multicast back on the interface it is sent on</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1724">#1724 ipv6: reach on-link neighbours instead of sending everything to the default router</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1723">#1723 ipv6: make IPV6_MULTICAST_IF take an interface index and send through it</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-22</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1722">#1722 icmp6: map unreachable codes 5 and 6, and fix the multicast check for errors</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-22</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/1721">#1721 zram: a compressed RAM disk to swap to</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/1720">#1720 zram: an LZ4 block compressor and decompressor</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
-<li><a href="https://github.com/RenkuOS/Source/pull/1668">#1668 icmp6: fix the MTU and pointer fields of ICMPv6 errors</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
+<li><a href="https://github.com/RenkuOS/Source/pull/1668">#1668 icmp6: fix the MTU and pointer fields of ICMPv6 errors</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-22</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/1667">#1667 ipv6: implement IPV6_MULTICAST_LOOP</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/1665">#1665 tcp: fail connection attempts on ICMP destination unreachable</a> <span class="chip pushed">Open</span> <span class="meta">2026-12-19</span></li>
 <li><a href="https://github.com/RenkuOS/Source/pull/1664">#1664 libnetapi: tell automatic from static per address family</a> <span class="chip merged">Merged</span> <span class="meta">2026-12-21</span></li>
